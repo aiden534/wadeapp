@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wade — Regional Operations</title>
+<style>
+:root{
+  --bg:#f4f7f8;
+  --sf:#ffffff;
+  --sf2:#eef3f6;
+  --ln:#dce3e8;
+  --tx:#1c252c;
+  --mu:#5c6b78;
+  --ac:#0f6b7a;
+  --ac-bg:rgba(15,107,122,.1);
+  --ok:#1f7a4c;
+  --ok-bg:rgba(31,122,76,.12);
+  --wn:#9c6514;
+  --wn-bg:rgba(156,101,20,.14);
+  --er:#b43838;
+  --er-bg:rgba(180,56,56,.14);
+  --sh:0 2px 10px rgba(20,35,48,.05);
+  --r:12px;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1419;
+    --sf:#161f26;
+    --sf2:#1d2832;
+    --ln:#273440;
+    --tx:#e7edf2;
+    --mu:#8fa0b0;
+    --ac:#43b3c4;
+    --ac-bg:rgba(67,179,196,.14);
+    --ok:#4ec286;
+    --ok-bg:rgba(78,194,134,.14);
+    --wn:#e5aa4c;
+    --wn-bg:rgba(229,170,76,.14);
+    --er:#ef7878;
+    --er-bg:rgba(239,120,120,.14);
+    --sh:0 4px 16px rgba(0,0,0,.28);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1419;--sf:#161f26;--sf2:#1d2832;--ln:#273440;--tx:#e7edf2;--mu:#8fa0b0;
+  --ac:#43b3c4;--ac-bg:rgba(67,179,196,.14);--ok:#4ec286;--ok-bg:rgba(78,194,134,.14);
+  --wn:#e5aa4c;--wn-bg:rgba(229,170,76,.14);--er:#ef7878;--er-bg:rgba(239,120,120,.14);
+  --sh:0 4px 16px rgba(0,0,0,.28);color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f4f7f8;--sf:#ffffff;--sf2:#eef3f6;--ln:#dce3e8;--tx:#1c252c;--mu:#5c6b78;
+  --ac:#0f6b7a;--ac-bg:rgba(15,107,122,.1);--ok:#1f7a4c;--ok-bg:rgba(31,122,76,.12);
+  --wn:#9c6514;--wn-bg:rgba(156,101,20,.14);--er:#b43838;--er-bg:rgba(180,56,56,.14);
+  --sh:0 2px 10px rgba(20,35,48,.05);color-scheme:light;
+}
+:root[data-theme="aquatic"]{
+  --bg:#041c2c;
+  --sf:#082d45;
+  --sf2:#0e3e5c;
+  --ln:#1d6d96;
+  --tx:#ebfbff;
+  --mu:#8fd8f0;
+  --ac:#18e0ff;
+  --ac-bg:rgba(24,224,255,.18);
+  --ok:#2ef2a0;
+  --ok-bg:rgba(46,242,160,.17);
+  --wn:#ffd452;
+  --wn-bg:rgba(255,212,82,.18);
+  --er:#ff6b81;
+  --er-bg:rgba(255,107,129,.18);
+  --sh:0 8px 26px rgba(1,14,24,.55);
+  --r:18px;
+  color-scheme:dark;
+}
+:root[data-theme="aquatic"] body{
+  font-family:"Trebuchet MS","Comic Sans MS","Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(24,224,255,.22), transparent 38%),
+    radial-gradient(circle at 86% 78%, rgba(46,242,160,.16), transparent 40%),
+    linear-gradient(180deg, #031522 0%, #06283d 52%, #03121c 100%);
+  position:relative;
+  overflow-x:hidden;
+}
+:root[data-theme="aquatic"] body::before{
+  content:"🐙    🐠    ⚓    🐡    🐬    🦀    🌊    🦈    🐙    🐠    ⚓    🐡";
+  position:fixed;
+  inset:-16px;
+  pointer-events:none;
+  z-index:0;
+  font-size: 132px;
+  line-height:1.45;
+  letter-spacing:42px;
+  word-spacing:36px;
+  opacity: .34; text-shadow: 0 6px 24px rgba(0,0,0,.45);
+  transform:rotate(-6deg);
+}
+:root[data-theme="aquatic"] .topbar,
+:root[data-theme="aquatic"] main.wrap{
+  position:relative;
+  z-index:1;
+}
+:root[data-theme="aquatic"] .card{
+  border-width:2px;
+  border-color:rgba(64,226,255,.36);
+  background:color-mix(in srgb,var(--sf) 90%,#03121c);
+}
+:root[data-theme="aquatic"] .topbar::after{
+  content:"⚓ AHoy! 🐙 🐠 🐡 🌊";
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:var(--ac);
+  background:var(--ac-bg);
+  border:1px solid rgba(24,224,255,.35);
+  padding:4px 10px;
+  border-radius:99px;
+}
+
+:root[data-theme="retro"]{
+  --bg:#100626;
+  --sf:#1b0c3d;
+  --sf2:#271257;
+  --ln:#7b2cbf;
+  --tx:#fff6ff;
+  --mu:#d2a6ff;
+  --ac:#ff2a9d;
+  --ac-bg:rgba(255,42,157,.22);
+  --ok:#39ff88;
+  --ok-bg:rgba(57,255,136,.18);
+  --wn:#ffe600;
+  --wn-bg:rgba(255,230,0,.2);
+  --er:#ff3b5c;
+  --er-bg:rgba(255,59,92,.2);
+  --sh:5px 5px 0 #070212;
+  --r:2px;
+  color-scheme:dark;
+}
+:root[data-theme="retro"] body{
+  font-family:"Courier New",Courier,monospace;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 2px, transparent 2px, transparent 5px),
+    linear-gradient(rgba(255,42,157,.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57,255,136,.09) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, #37116b 0%, #100626 72%);
+  background-size:100% 5px, 28px 28px, 28px 28px, 100% 100%;
+  position:relative;
+  overflow-x:hidden;
+}
+:root[data-theme="retro"] body::before{
+  content:"👾   🕹️   🍄   👾   🕹️   🍄   👾   🕹️";
+  position:fixed;
+  inset:-12px;
+  pointer-events:none;
+  z-index:0;
+  font-size: 132px;
+  line-height:1.5;
+  letter-spacing:48px;
+  opacity: .32; text-shadow: 4px 4px 0 rgba(7,2,18,.85);
+}
+:root[data-theme="retro"] .topbar,
+:root[data-theme="retro"] main.wrap{
+  position:relative;
+  z-index:1;
+}
+:root[data-theme="retro"] .card,
+:root[data-theme="retro"] .btn,
+:root[data-theme="retro"] .btn-ghost,
+:root[data-theme="retro"] dialog{
+  border-width:2px;
+  border-color:#b565ff;
+  box-shadow:5px 5px 0 #070212;
+}
+:root[data-theme="retro"] .head h1,
+:root[data-theme="retro"] .brand-name,
+:root[data-theme="retro"] .w-title,
+:root[data-theme="retro"] .btn{
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  text-shadow:2px 2px 0 #070212;
+}
+:root[data-theme="retro"] .topbar::after{
+  content:"👾 1UP // ARCADE MODE";
+  font-size:12px;
+  font-weight:800;
+  color:var(--wn);
+  background:rgba(255,42,157,.2);
+  border:2px solid var(--ac);
+  padding:3px 9px;
+  box-shadow:3px 3px 0 #070212;
+}
+
+:root[data-theme="nyse"]{
+  --bg:#070a0d;
+  --sf:#0e1318;
+  --sf2:#151c24;
+  --ln:#23303d;
+  --tx:#f5f9fc;
+  --mu:#8ea1b5;
+  --ac:#00d808;
+  --ac-bg:rgba(0,216,8,.16);
+  --ok:#00e070;
+  --ok-bg:rgba(0,224,112,.16);
+  --wn:#ffbe0b;
+  --wn-bg:rgba(255,190,11,.16);
+  --er:#ff3b3f;
+  --er-bg:rgba(255,59,63,.16);
+  --sh:0 4px 18px rgba(0,0,0,.6);
+  --r:4px;
+  color-scheme:dark;
+}
+:root[data-theme="nyse"] body{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  background:
+    linear-gradient(90deg, rgba(0,216,8,.03) 1px, transparent 1px),
+    linear-gradient(180deg, #06080a 0%, #0b0f14 100%);
+  background-size:64px 64px, 100% 100%;
+  position:relative;
+  overflow-x:hidden;
+}
+:root[data-theme="nyse"] body::before{
+  content:"BULL 📈   NYSE 🔔   TICKER 📊   BULL 📈   NYSE 🔔";
+  position:fixed;
+  inset:-16px;
+  pointer-events:none;
+  z-index:0;
+  font-size: 132px;
+  font-weight:900;
+  line-height:1.55;
+  letter-spacing:36px;
+  opacity: .18; text-shadow: 0 2px 12px rgba(0,216,8,.25);
+  transform:rotate(-8deg);
+}
+:root[data-theme="nyse"] .topbar,
+:root[data-theme="nyse"] main.wrap{
+  position:relative;
+  z-index:1;
+}
+:root[data-theme="nyse"] .kpi strong,
+:root[data-theme="nyse"] .wx-temp,
+:root[data-theme="nyse"] td b{
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em;
+}
+:root[data-theme="nyse"] .head h1,
+:root[data-theme="nyse"] .brand-name{
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+:root[data-theme="nyse"] .topbar{
+  border-bottom-color:#1f4d2b;
+}
+:root[data-theme="nyse"] .topbar::after{
+  content:"🔔 NYSE // TRADING FLOOR";
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.08em;
+  color:var(--ac);
+  background:var(--ac-bg);
+  border:1px solid rgba(0,216,8,.42);
+  padding:4px 10px;
+  border-radius:4px;
+}
+
+:root[data-theme="cartoon_jungle"]{
+  --bg:#f2faea;
+  --sf:#ffffff;
+  --sf2:#e2f3d2;
+  --ln:#79b458;
+  --tx:#152e16;
+  --mu:#3c663e;
+  --ac:#1b8a3b;
+  --ac-bg:rgba(27,138,59,.15);
+  --ok:#167c36;
+  --ok-bg:rgba(22,124,54,.16);
+  --wn:#d97706;
+  --wn-bg:rgba(217,119,6,.16);
+  --er:#dc2626;
+  --er-bg:rgba(220,38,38,.15);
+  --sh:4px 4px 0 rgba(21,46,22,.16);
+  --r:18px;
+  color-scheme:light;
+}
+:root[data-theme="cartoon_jungle"] body{
+  font-family:"Comic Sans MS","Chalkboard SE","Trebuchet MS",sans-serif;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(250,204,21,.24), transparent 36%),
+    linear-gradient(180deg, #f5fcef 0%, #e4f4d5 100%);
+  position:relative;
+  overflow-x:hidden;
+}
+:root[data-theme="cartoon_jungle"] body::before{
+  content:"🦁   🐒   🦜   🌴   🐘   🦒   🦁   🐒   🦜";
+  position:fixed;
+  inset:-14px;
+  pointer-events:none;
+  z-index:0;
+  font-size: 132px;
+  line-height:1.5;
+  letter-spacing:44px;
+  opacity: .32; text-shadow: 0 4px 14px rgba(21,46,22,.22);
+  transform:rotate(4deg);
+}
+:root[data-theme="cartoon_jungle"] .topbar,
+:root[data-theme="cartoon_jungle"] main.wrap{
+  position:relative;
+  z-index:1;
+}
+:root[data-theme="cartoon_jungle"] .card,
+:root[data-theme="cartoon_jungle"] .btn,
+:root[data-theme="cartoon_jungle"] .btn-ghost{
+  border-width:2px;
+  box-shadow:4px 4px 0 rgba(21,46,22,.15);
+}
+
+:root[data-theme="cosmic_comic"]{
+  --bg:#140924;
+  --sf:#22103d;
+  --sf2:#311857;
+  --ln:#9b5de5;
+  --tx:#fff8f0;
+  --mu:#f1bb87;
+  --ac:#ff5400;
+  --ac-bg:rgba(255,84,0,.22);
+  --ok:#00f5d4;
+  --ok-bg:rgba(0,245,212,.16);
+  --wn:#fee440;
+  --wn-bg:rgba(254,228,64,.18);
+  --er:#ff2a85;
+  --er-bg:rgba(255,42,133,.2);
+  --sh:5px 5px 0 #090312;
+  --r:14px;
+  color-scheme:dark;
+}
+:root[data-theme="cosmic_comic"] body{
+  font-family:"Impact","Arial Black","Trebuchet MS",sans-serif;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,84,0,.22), transparent 40%),
+    radial-gradient(circle at 80% 75%, rgba(0,245,212,.16), transparent 42%),
+    linear-gradient(180deg, #10061d 0%, #1e0d38 100%);
+  position:relative;
+  overflow-x:hidden;
+}
+:root[data-theme="cosmic_comic"] body::before{
+  content:"🛸   👽   🚀   🪐   💥   👾   🛸   👽   🚀";
+  position:fixed;
+  inset:-16px;
+  pointer-events:none;
+  z-index:0;
+  font-size: 132px;
+  line-height:1.5;
+  letter-spacing:44px;
+  opacity: .32; text-shadow: 4px 4px 0 rgba(9,3,18,.85);
+  transform:rotate(-5deg);
+}
+:root[data-theme="cosmic_comic"] .topbar,
+:root[data-theme="cosmic_comic"] main.wrap{
+  position:relative;
+  z-index:1;
+}
+:root[data-theme="cosmic_comic"] .card,
+:root[data-theme="cosmic_comic"] .btn,
+:root[data-theme="cosmic_comic"] .btn-ghost,
+:root[data-theme="cosmic_comic"] dialog{
+  border-width:2.5px;
+  box-shadow:5px 5px 0 #090312;
+}
+:root[data-theme="cosmic_comic"] .head h1,
+:root[data-theme="cosmic_comic"] .brand-name,
+:root[data-theme="cosmic_comic"] .w-title{
+  letter-spacing:.04em;
+  text-shadow:2px 2px 0 #090312;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--sf) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--ac),#1d9ab0);display:grid;place-items:center;color:#fff;box-shadow:var(--sh);overflow:hidden;flex-shrink:0}
+.brand-mark img{width:100%;height:100%;object-fit:cover}
+.brand-name{font-weight:700;font-size:15.5px;letter-spacing:-.02em;line-height:1.15}
+.brand-tag{font-size:11.5px;color:var(--mu)}
+.nav{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.nav button{background:none;border:0;padding:7px 11px;border-radius:8px;cursor:pointer;color:var(--mu);font-weight:500;transition:.15s;font-size:13.5px}
+.nav button:hover{background:var(--sf2);color:var(--tx)}
+.nav button.on{background:var(--ac-bg);color:var(--ac);font-weight:600}
+
+.wrap{max-width:1280px;margin:0 auto;padding:24px 24px 56px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.head p{margin:3px 0 0;color:var(--mu);font-size:13.5px}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn:hover{filter:brightness(1.08)}
+.btn-ghost{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:7px 12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn-ghost:hover{background:var(--sf2)}
+.btn-sm{padding:5px 10px;font-size:12.5px;border-radius:7px}
+.btn-danger{color:var(--er);border-color:color-mix(in srgb,var(--er) 35%,var(--ln))}
+
+/* Cards & Widgets */
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);box-shadow:var(--sh)}
+.widgets-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.w-span-4{grid-column:span 4}
+.w-span-6{grid-column:span 6}
+.w-span-8{grid-column:span 8}
+.w-span-12{grid-column:span 12}
+@media(max-width:980px){.w-span-4,.w-span-6,.w-span-8{grid-column:span 12}}
+
+.widget{padding:18px;display:flex;flex-direction:column;gap:14px;position:relative}
+.widget.customizing{border-style:dashed;border-color:color-mix(in srgb,var(--ac) 55%,var(--ln))}
+.w-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.w-title{font-weight:600;font-size:14.5px}
+.w-ctrls{display:flex;align-items:center;gap:4px}
+.icon-btn{background:none;border:1px solid transparent;border-radius:6px;color:var(--mu);width:28px;height:28px;display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{background:var(--sf2);color:var(--tx);border-color:var(--ln)}
+.icon-btn.danger:hover{color:var(--er);background:var(--er-bg)}
+
+/* KPIs & pills */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.kpi{background:var(--sf2);border-radius:10px;padding:12px 14px}
+.kpi strong{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.kpi span{font-size:12px;color:var(--mu)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--sf2);color:var(--mu)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.wn{background:var(--wn-bg);color:var(--wn)}
+.pill.er{background:var(--er-bg);color:var(--er)}
+.pill.ac{background:var(--ac-bg);color:var(--ac)}
+
+/* Lists & rows */
+.list{display:flex;flex-direction:column}
+.row-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.row-item:last-child{border-bottom:0;padding-bottom:0}
+.row-item:first-child{padding-top:0}
+.row-main{min-width:0;flex:1}
+.row-main strong{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-main small{display:block;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clickable{cursor:pointer}
+.clickable:hover strong{color:var(--ac)}
+
+/* Weather */
+.wx-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 13%,var(--sf2)),var(--sf2));border:1px solid color-mix(in srgb,var(--ac) 24%,var(--ln));border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.wx-hero-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wx-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wx-temp{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--tx)}
+.wx-meta strong{font-size:14px;display:block}
+.wx-meta small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.wx-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.wx-forecast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.wx-forecast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wx-day{background:var(--sf2);border:1px solid var(--ln);border-radius:10px;padding:10px 8px;text-align:center;font-size:12px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.wx-day:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:color-mix(in srgb,var(--ac) 45%,var(--ln))}
+.wx-day.today{background:color-mix(in srgb,var(--ac) 9%,var(--sf2));border-color:color-mix(in srgb,var(--ac) 45%,var(--ln));box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 14%,transparent)}
+.wx-day b{display:block;font-size:12.5px;margin-bottom:3px}
+.wx-day span{color:var(--mu);display:block;font-weight:600}
+.wx-day .pill{margin-top:6px;font-size:11px;padding:2px 7px}
+
+/* Home Facilities at a Glance */
+.home-fac-section{margin-top:24px}
+.home-fac-subpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.home-pool-pill{background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:4px 8px;font-size:11.5px;display:inline-flex;align-items:center;gap:6px}
+
+/* Facilities grid & banner */
+.fac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.fac-card{overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .12s,border-color .15s}
+.fac-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 50%,var(--ln))}
+.fac-banner{height:112px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 24%,var(--sf2)),var(--sf2));position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
+.fac-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.fac-banner-badge{position:absolute;top:10px;right:10px;backdrop-filter:blur(8px)}
+.fac-banner-loc{position:absolute;bottom:8px;left:12px;right:12px;font-size:11.5px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.fac-body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.fac-top h3{margin:0;font-size:16.5px;font-weight:700}
+.fac-top p{margin:2px 0 0;font-size:12.5px;color:var(--mu)}
+
+/* Sub-pools & Chem strip */
+.pool-section-box{background:var(--sf2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.pool-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pool-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pool-chip{background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:5px 9px;font-size:12px}
+.pool-chip b{font-weight:600}
+.chem-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chem-cell{background:var(--sf);border:1px solid var(--ln);border-radius:9px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
+.chem-cell span{color:var(--mu);display:block;font-size:11px}
+.chem-cell b{font-size:13px;font-weight:700}
+
+.detail-hero{overflow:hidden;margin-bottom:20px}
+.detail-banner{height:180px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 28%,var(--sf2)),var(--sf2));position:relative;border-bottom:1px solid var(--ln)}
+.detail-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-hero-body{padding:18px 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--ln);margin-bottom:20px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;cursor:pointer;color:var(--mu);font-weight:600;margin-bottom:-1px}
+.tabs button.on{color:var(--ac);border-bottom-color:var(--ac)}
+.sop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.sop-card{padding:18px}
+.sop-card h3{margin:0 0 8px;font-size:14px;color:var(--ac)}
+.sop-card p{margin:0;white-space:pre-wrap;font-size:13.5px;line-height:1.6}
+
+/* Calendar grid & filters */
+.cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cal-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cal-filters select{background:var(--sf2);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font-size:13px;color:var(--tx)}
+.cal-group{border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin-top:12px;background:var(--sf)}
+.cal-group-hd{background:var(--sf2);padding:9px 14px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ln)}
+.cal-group-body{padding:6px 14px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:860px){.cal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cal-dow{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);padding:0 4px}
+.cal-day{background:var(--sf);border:1px solid var(--ln);border-radius:10px;min-height:112px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.cal-day.muted{background:color-mix(in srgb,var(--sf2) 65%,var(--bg));opacity:.7}
+.cal-day.today{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.cal-day-num{font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.cal-ev{font-size:11.5px;line-height:1.3;padding:4px 6px;border-radius:6px;background:var(--sf2);border-left:3px solid var(--ac);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-ev.task{border-left-color:var(--ok);background:var(--ok-bg)}
+.cal-ev.bw{border-left-color:var(--wn);background:var(--wn-bg)}
+.cal-ev.custom{border-left-color:var(--ac);background:var(--ac-bg)}
+.cal-ev.shift{border-left-color:#b5651d;background:rgba(181,101,29,.14)}
+
+/* Range inputs in settings */
+.range-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.range-card{background:var(--sf2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.range-card strong{font-size:13.5px}
+.range-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.range-inputs label{font-size:11px;color:var(--mu);display:flex;flex-direction:column;gap:3px}
+.range-inputs input{background:var(--sf);border:1px solid var(--ln);border-radius:7px;padding:6px 8px;color:var(--tx)}
+
+/* Tables & modal */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);padding:10px 14px;border-bottom:1px solid var(--ln)}
+td{padding:11px 14px;border-bottom:1px solid var(--ln);font-size:13.5px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.row-click{cursor:pointer}
+tr.row-click:hover td{background:var(--sf2)}
+.empty{padding:24px;text-align:center;color:var(--mu);font-size:13.5px}
+
+dialog{border:1px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--tx);padding:0;width:min(560px,92vw);max-height:88vh;box-shadow:var(--sh)}
+dialog::backdrop{background:rgba(8,14,20,.5);backdrop-filter:blur(3px)}
+.dlg-hd{padding:16px 20px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:16px}
+.dlg-body{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow-y:auto}
+.dlg-body label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--mu)}
+.dlg-body .full{grid-column:1/-1}
+.dlg-body input,.dlg-body select,.dlg-body textarea{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font-weight:400;color:var(--tx)}
+.dlg-ft{padding:14px 20px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spacer{flex:1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:9px;font-size:13px;font-weight:500;z-index:30;box-shadow:var(--sh)}
+@media(max-width:600px){.dlg-body{grid-template-columns:1fr}.wrap{padding:16px 14px 48px}}
+
+:root[data-theme="aquatic"] .card,
+:root[data-theme="retro"] .card,
+:root[data-theme="cartoon_jungle"] .card,
+:root[data-theme="cosmic_comic"] .card{
+  background: color-mix(in srgb, var(--sf) 84%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+
+.auth-bar-user{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:99px;background:var(--sf2);border:1px solid var(--ln);font-size:12px;font-weight:600}
+.auth-gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow-y:auto}
+.auth-card{width:min(460px,100%);padding:26px;display:flex;flex-direction:column;gap:16px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--sf2);padding:4px;border-radius:10px;border:1px solid var(--ln)}
+.auth-tabs button{background:none;border:0;padding:8px;border-radius:7px;cursor:pointer;font-weight:600;color:var(--mu)}
+.auth-tabs button.on{background:var(--sf);color:var(--ac);box-shadow:var(--sh)}
+.auth-field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--mu)}
+.auth-field input{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:9px 11px;font-weight:400;color:var(--tx)}
+.auth-err{background:var(--er-bg);color:var(--er);border:1px solid color-mix(in srgb,var(--er) 35%,transparent);padding:9px 12px;border-radius:8px;font-size:12.5px;font-weight:600}
+.auth-note{font-size:12px;color:var(--mu);line-height:1.5;background:var(--sf2);padding:10px 12px;border-radius:9px;border:1px solid var(--ln)}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" data-nav="home">
+    <span class="brand-mark" id="brandLogoBox" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1"/><path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1"/></svg>
+    </span>
+    <div>
+      <div class="brand-name" id="brandCompanyName">Wade</div>
+      
+    </div>
+  </a>
+  <nav class="nav" id="mainNav">
+    <button data-nav="home">Home</button>
+    <button data-nav="facilities">Facilities</button>
+    <button data-nav="calendar">Calendar</button>
+    <button data-nav="logs">Chemistry &amp; Backwash</button>
+    <button data-nav="work">Tasks &amp; Repairs</button>
+    <button data-nav="supplies">Supplies</button>
+    <button data-nav="settings">Settings</button>
+  </nav>
+  <div id="userSessionBar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"></div>
+</header>
+<div id="authGate" class="auth-gate" hidden></div>
+
+<main class="wrap" id="app"></main>
+<dialog id="modal"></dialog>
+<div id="toast" hidden></div>
+
+<script>
+const STORAGE_KEY = 'Wade_Ops_v3';
+
+const CHEM_PARAMS = [
+  { key: 'cya',        label: 'Cyanuric Acid',    unit: 'ppm', min: 30,  max: 50  },
+  { key: 'hardness',   label: 'Calcium Hardness', unit: 'ppm', min: 200, max: 400 },
+  { key: 'alkalinity', label: 'Total Alkalinity', unit: 'ppm', min: 80,  max: 120 },
+  { key: 'phosphates', label: 'Phosphates',       unit: 'ppb', min: 0,   max: 100 }
+];
+
+const SHIFT_ROLES = ['Lifeguard', 'Manager', 'Pool Attendant'];
+
+const WIDGET_CATALOG = {
+  weather: { title: 'Deck & Local Weather', span: 6 },
+  pulse:   { title: 'Regional Chemistry & Status', span: 6 },
+  tasks:   { title: 'Tasks & Reminders', span: 6 },
+  repairs: { title: 'Open Work Orders', span: 6 },
+  chem:    { title: 'Periodic Chemistry', span: 6 },
+  supplies:{ title: 'Supply Rollup', span: 6 }
+};
+
+const DEFAULT_WIDGETS = [
+  { id: 'w1', type: 'weather',  span: 6, customTitle: '' },
+  { id: 'w2', type: 'pulse',    span: 6, customTitle: '' },
+  { id: 'w3', type: 'tasks',    span: 6, customTitle: '' },
+  { id: 'w4', type: 'repairs',  span: 6, customTitle: '' },
+  { id: 'w5', type: 'chem',     span: 6, customTitle: '' },
+  { id: 'w6', type: 'supplies', span: 6, customTitle: '' }
+];
+
+const SOP_BLOCKS = [
+  ['openClose', 'Opening & Closing', 'Startup sequence, deck safety walk, gate/lockup steps...'],
+  ['chemistry', 'Periodic Chemistry & Feeders', 'Stabilizer, hardness, alkalinity, and phosphate care...'],
+  ['filtration', 'Filtration & Backwash', 'Filter pressure triggers, valve positions, backwash & rinse steps...'],
+  ['safety', 'Safety & Emergency Actions', 'Emergency contacts, shutoffs, contamination or closure rules...']
+];
+
+const $ = s => document.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const todayStr = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const fmtDate = s => {
+  if (!s) return '—';
+  const d = new Date(s.slice(0, 10) + 'T12:00:00');
+  return isNaN(d) ? s : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+};
+const addDaysStr = (dateStr, days) => {
+  const d = new Date((dateStr || todayStr()) + 'T12:00:00');
+  d.setDate(d.getDate() + (+days || 0));
+  return d.toISOString().slice(0, 10);
+};
+const nextDate = (dateStr, repeat, customDays) => {
+  if (!dateStr || !repeat || repeat === 'None') return '';
+  const d = new Date(dateStr + 'T12:00:00');
+  if (repeat === 'Daily') d.setDate(d.getDate() + 1);
+  else if (repeat === 'Weekly') d.setDate(d.getDate() + 7);
+  else if (repeat === 'Biweekly') d.setDate(d.getDate() + 14);
+  else if (repeat === 'Monthly') d.setMonth(d.getMonth() + 1);
+  else if (repeat === 'Custom') d.setDate(d.getDate() + Math.max(1, +customDays || 3));
+  return d.toISOString().slice(0, 10);
+};
+
+function googleMapsSearchUrl(addr) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((addr || '').trim());
+}
+
+const seedData = () => {
+  const td = todayStr();
+  return {
+    theme: 'auto',
+    companyName: 'Wade',
+    companyLogo: '',
+    desiredRanges: {
+      cya:        { min: 30,  max: 50  },
+      hardness:   { min: 200, max: 400 },
+      alkalinity: { min: 80,  max: 120 },
+      phosphates: { min: 0,   max: 100 }
+    },
+    weatherCfg: { city: 'Cincinnati, OH', lat: 39.1031, lon: -84.512, unit: 'F' },
+    widgets: DEFAULT_WIDGETS.map(w => ({ ...w })),
+    facilities: [
+      {
+        id: 'f1',
+        name: 'Oakridge Swim & Tennis',
+        address: '4120 Oakridge Dr, Cincinnati, OH 45242',
+        bannerPhoto: '',
+        lockbox: '4821',
+        status: 'Open',
+        manager: 'Hannah Brooks',
+        pools: [
+          { id: 'p1', name: 'Lap Pool', kind: '6-Lane Lap', volume: 165000 },
+          { id: 'p2', name: 'Baby Pool', kind: 'Wading / Splash', volume: 12500 }
+        ],
+        backwashEvery: 7,
+        notes: 'Pump room access code #204.',
+        sop: {
+          openClose: 'Unlock gates 30m prior; inspect lap and baby pool deck drains; verify main gate latches.',
+          chemistry: 'Check CYA, calcium hardness, alkalinity, and phosphates weekly or after heavy rain.',
+          filtration: 'Backwash sand filters when gauge rises 8–10 psi above clean baseline.',
+          safety: 'Emergency shutoffs and first aid kit located in guard office.'
+        }
+      },
+      {
+        id: 'f2',
+        name: 'Harborview Club',
+        address: '890 Harborview Ln, Mason, OH 45040',
+        bannerPhoto: '',
+        lockbox: '9104',
+        status: 'Winterized',
+        manager: 'Devon Miller',
+        pools: [
+          { id: 'p3', name: 'Main Recreation Pool', kind: 'Leisure Pool', volume: 195000 },
+          { id: 'p4', name: 'Toddler Spray Pool', kind: 'Zero-Depth Baby', volume: 8000 }
+        ],
+        backwashEvery: 14,
+        notes: 'Winter covers secured.',
+        sop: {
+          openClose: 'Inspect winter cover anchor straps and perimeter fencing.',
+          chemistry: 'Log stabilizer and hardness readings prior to spring opening.',
+          filtration: 'Lines blown and isolated for winter.',
+          safety: 'Report any cover shifts or fence damage immediately.'
+        }
+      }
+    ],
+    tasks: [
+      { id: 't1', title: 'Run periodic CYA & alkalinity check', facId: 'f1', poolId: 'p1', due: td, repeat: 'Custom', customDays: 5, done: false },
+      { id: 't2', title: 'Review regional route schedule', facId: '', poolId: '', due: addDaysStr(td, 2), repeat: 'Weekly', customDays: 7, done: false }
+    ],
+    repairs: [
+      { id: 'r1', title: 'Replace pressure gauge on Lap Pool sand filter', facId: 'f1', poolId: 'p1', priority: 'High', status: 'Open', notes: 'Needle stuck at 14 psi.' }
+    ],
+    chemLogs: [
+      { id: 'c1', facId: 'f1', poolId: 'p1', at: td + 'T09:30', param: 'cya', value: 40, by: 'Hannah Brooks' },
+      { id: 'c2', facId: 'f1', poolId: 'p1', at: td + 'T09:30', param: 'hardness', value: 260, by: 'Hannah Brooks' },
+      { id: 'c3', facId: 'f1', poolId: 'p1', at: td + 'T09:30', param: 'alkalinity', value: 95, by: 'Hannah Brooks' },
+      { id: 'c4', facId: 'f1', poolId: 'p1', at: td + 'T09:30', param: 'phosphates', value: 145, by: 'Hannah Brooks' },
+      { id: 'c5', facId: 'f1', poolId: 'p2', at: td + 'T10:00', param: 'cya', value: 35, by: 'Hannah Brooks' },
+      { id: 'c6', facId: 'f1', poolId: 'p2', at: td + 'T10:00', param: 'alkalinity', value: 90, by: 'Hannah Brooks' }
+    ],
+    bwLogs: [
+      { id: 'b1', facId: 'f1', poolId: 'p1', at: td, filter: 'Lap Filter #1', by: 'Hannah Brooks', notes: 'Backwashed cleanly.' }
+    ],
+    supplies: [
+      { id: 's1', item: 'Phosphate Remover', facId: 'f1', qty: 2, unit: 'qt', status: 'Needed' }
+    ],
+    shifts: [
+      { id: 'sh1', facId: 'f1', poolId: 'p1', role: 'Lifeguard', date: addDaysStr(td, 1), time: '09:00 - 15:00', repeat: 'None', customDays: 7, status: 'Open', notes: 'Morning lap deck coverage' }
+    ],
+    calEvents: [
+      { id: 'e1', title: 'Regional vendor walkthrough', date: addDaysStr(td, 1), facId: 'f1', poolId: '', repeat: 'None', customDays: 7, notes: 'Review chemical deliveries.' },
+      { id: 'e2', title: 'Monthly supervisor sync', date: addDaysStr(td, 3), facId: '', poolId: '', repeat: 'Monthly', customDays: 30, notes: 'General regional sync.' }
+    ]
+  };
+};
+
+let state = loadState();
+let customizeHome = false;
+let activeFacTab = 'ops';
+let calMonthOffset = 0;
+let calFilterFac = '';
+let calFilterType = '';
+let calGroupMode = 'none';
+let weatherCache = { key: '', data: null, err: '' };
+
+const IDB_NAME = 'WadeOpsStore_v3';
+const IDB_STORE = 'stateStore';
+const IDB_KEY = 'mainState';
+let memoryFallback = null;
+
+function openIdb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function writeIdbState(serialized) {
+  openIdb().then(db => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(serialized, IDB_KEY);
+  }).catch(() => {});
+}
+
+function normalizeLoaded(parsed) {
+  const seed = seedData();
+  return {
+    ...seed,
+    ...parsed,
+    desiredRanges: { ...seed.desiredRanges, ...(parsed.desiredRanges || {}) },
+    weatherCfg: { ...seed.weatherCfg, ...(parsed.weatherCfg || {}) },
+    shifts: Array.isArray(parsed.shifts) ? parsed.shifts : seed.shifts
+  };
+}
+
+function hydrateFromIdb() {
+  openIdb().then(db => {
+    const tx = db.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+    req.onsuccess = () => {
+      const raw = req.result;
+      if (!raw) return;
+      try {
+        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        const merged = normalizeLoaded(parsed);
+        const currentSerialized = JSON.stringify(state);
+        const nextSerialized = JSON.stringify(merged);
+        if (nextSerialized !== currentSerialized) {
+          state = merged;
+          try { localStorage.setItem(STORAGE_KEY, nextSerialized); } catch (_) {}
+          applyTheme();
+          applyBranding();
+          render();
+        }
+      } catch (_) {}
+    };
+  }).catch(() => {});
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      return normalizeLoaded(JSON.parse(raw));
+    }
+  } catch (_) {}
+  if (memoryFallback) {
+    try { return normalizeLoaded(JSON.parse(memoryFallback)); } catch (_) {}
+  }
+  return seedData();
+}
+
+function saveState() {
+  try {
+    const serialized = JSON.stringify(state);
+    memoryFallback = serialized;
+    try {
+      localStorage.setItem(STORAGE_KEY, serialized);
+    } catch (lsErr) {
+      toast('Local storage quota reached—saving to IndexedDB & backup.');
+    }
+    writeIdbState(serialized);
+  } catch (_) {
+    toast('Unable to serialize state for saving.');
+  }
+}
+
+window.addEventListener('storage', ev => {
+  if (ev.key === STORAGE_KEY && ev.newValue) {
+    try {
+      state = normalizeLoaded(JSON.parse(ev.newValue));
+      applyTheme();
+      applyBranding();
+      render();
+    } catch (_) {}
+  }
+});
+
+hydrateFromIdb();
+
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.hidden = true; }, 2800);
+}
+
+function applyTheme() {
+  const t = state.theme || 'auto';
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+}
+
+function applyBranding() {
+  const name = (state.companyName || '').trim() || 'Wade';
+  $('#brandCompanyName').textContent = name;
+  document.title = name + ' — Regional Operations';
+  const box = $('#brandLogoBox');
+  if (state.companyLogo) {
+    box.innerHTML = `<img src="${esc(state.companyLogo)}" alt="${esc(name)} logo">`;
+    box.style.background = 'transparent';
+  } else {
+    box.style.background = '';
+    box.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1"/><path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1"/></svg>`;
+  }
+}
+
+const getFac = id => state.facilities.find(f => f.id === id);
+const facName = id => id ? ((getFac(id) || {}).name || 'General / Non-Facility') : 'General / Non-Facility';
+const poolName = (facId, poolId) => {
+  if (!poolId) return '';
+  const f = getFac(facId);
+  const p = f && (f.pools || []).find(x => x.id === poolId);
+  return p ? p.name : '';
+};
+const facPoolLabel = (facId, poolId) => {
+  const fn = facName(facId);
+  const pn = poolName(facId, poolId);
+  return pn ? `${fn} · ${pn}` : fn;
+};
+
+function syncFacilityRelations(fac) {
+  const validPoolIds = new Set((fac.pools || []).map(p => p.id));
+  for (const arrKey of ['tasks', 'repairs', 'chemLogs', 'bwLogs', 'calEvents', 'shifts']) {
+    (state[arrKey] || []).forEach(item => {
+      if (item.facId === fac.id && item.poolId && !validPoolIds.has(item.poolId)) {
+        item.poolId = '';
+      }
+    });
+  }
+}
+
+function purgeDeletedFacilityRelations(facId) {
+  for (const arrKey of ['tasks', 'repairs', 'chemLogs', 'bwLogs', 'supplies', 'calEvents', 'shifts']) {
+    (state[arrKey] || []).forEach(item => {
+      if (item.facId === facId) {
+        item.facId = '';
+        item.poolId = '';
+      }
+    });
+  }
+}
+
+function paramMeta(key) {
+  return CHEM_PARAMS.find(p => p.key === key) || CHEM_PARAMS[0];
+}
+
+function rangeFor(key) {
+  const meta = paramMeta(key);
+  const cfg = (state.desiredRanges && state.desiredRanges[key]) || {};
+  const min = cfg.min !== '' && cfg.min != null ? +cfg.min : meta.min;
+  const max = cfg.max !== '' && cfg.max != null ? +cfg.max : meta.max;
+  return { min, max, unit: meta.unit, label: meta.label };
+}
+
+function assessChemValue(key, val) {
+  if (val === '' || val == null || isNaN(+val)) return { state: 'none', text: 'No reading' };
+  const n = +val;
+  const r = rangeFor(key);
+  if (n < r.min) return { state: 'wn', text: `Low (${n} ${r.unit})` };
+  if (n > r.max) return { state: 'er', text: `High (${n} ${r.unit})` };
+  return { state: 'ok', text: `In range (${n} ${r.unit})` };
+}
+
+function latestChemForPool(facId, poolId, key) {
+  const matches = (state.chemLogs || [])
+    .filter(c => c.facId === facId && (c.poolId || '') === (poolId || '') && c.param === key)
+    .sort((a, b) => (a.at < b.at ? 1 : -1));
+  return matches[0] || null;
+}
+
+function latestChemForFac(facId, key) {
+  const matches = (state.chemLogs || [])
+    .filter(c => c.facId === facId && c.param === key)
+    .sort((a, b) => (a.at < b.at ? 1 : -1));
+  return matches[0] || null;
+}
+
+function poolChemHealth(facId, poolId) {
+  let bad = 0, warn = 0, any = 0;
+  for (const p of CHEM_PARAMS) {
+    const latest = latestChemForPool(facId, poolId, p.key);
+    if (!latest) continue;
+    any++;
+    const st = assessChemValue(p.key, latest.value);
+    if (st.state === 'er') bad++;
+    else if (st.state === 'wn') warn++;
+  }
+  if (!any) return { level: 'none', label: 'No logs yet', cls: '' };
+  if (bad > 0) return { level: 'er', label: 'Out of range', cls: 'er' };
+  if (warn > 0) return { level: 'wn', label: 'Needs adjustment', cls: 'wn' };
+  return { level: 'ok', label: 'In good spot', cls: 'ok' };
+}
+
+function facilityChemHealth(facId) {
+  const f = getFac(facId);
+  const pools = (f && f.pools) || [];
+  const targets = pools.length ? pools.map(p => p.id) : [''];
+  let bad = 0, warn = 0, any = 0;
+  for (const pid of targets) {
+    for (const p of CHEM_PARAMS) {
+      const latest = latestChemForPool(facId, pid, p.key) || (!pid ? latestChemForFac(facId, p.key) : null);
+      if (!latest) continue;
+      any++;
+      const st = assessChemValue(p.key, latest.value);
+      if (st.state === 'er') bad++;
+      else if (st.state === 'wn') warn++;
+    }
+  }
+  if (!any) return { level: 'none', label: 'No logs yet', cls: '' };
+  if (bad > 0) return { level: 'er', label: 'Out of range', cls: 'er' };
+  if (warn > 0) return { level: 'wn', label: 'Needs adjustment', cls: 'wn' };
+  return { level: 'ok', label: 'In good spot', cls: 'ok' };
+}
+
+function repeatLabel(item) {
+  if (!item.repeat || item.repeat === 'None') return '';
+  if (item.repeat === 'Custom') return `Every ${Math.max(1, +item.customDays || 3)}d`;
+  return item.repeat;
+}
+
+function expandCalendarItems(startStr, endStr) {
+  const items = [];
+  const addMatch = (dateStr, entry) => {
+    if (dateStr >= startStr && dateStr <= endStr) {
+      items.push({ ...entry, date: dateStr });
+    }
+  };
+
+  for (const ev of (state.calEvents || [])) {
+    if (!ev.date) continue;
+    const isRec = !!(ev.repeat && ev.repeat !== 'None');
+    if (!isRec) {
+      addMatch(ev.date, { kind: 'custom', id: ev.id, title: ev.title, facId: ev.facId || '', poolId: ev.poolId || '', repeatText: '', isRec: false });
+    } else {
+      let cur = ev.date;
+      let guard = 0;
+      while (cur <= endStr && guard++ < 180) {
+        addMatch(cur, { kind: 'custom', id: ev.id, title: ev.title, facId: ev.facId || '', poolId: ev.poolId || '', repeatText: repeatLabel(ev), isRec: true });
+        cur = nextDate(cur, ev.repeat, ev.customDays);
+      }
+    }
+  }
+
+  for (const t of (state.tasks || [])) {
+    if (!t.due) continue;
+    const isRec = !!(t.repeat && t.repeat !== 'None');
+    if (!isRec) {
+      addMatch(t.due, { kind: 'task', id: t.id, title: t.title, facId: t.facId || '', poolId: t.poolId || '', done: t.done, repeatText: '', isRec: false });
+    } else {
+      let cur = t.due;
+      let guard = 0;
+      while (cur <= endStr && guard++ < 180) {
+        addMatch(cur, { kind: 'task', id: t.id, title: t.title, facId: t.facId || '', poolId: t.poolId || '', done: t.done, repeatText: repeatLabel(t), isRec: true });
+        cur = nextDate(cur, t.repeat, t.customDays);
+      }
+    }
+  }
+
+  for (const sh of (state.shifts || [])) {
+    if (!sh.date || sh.status === 'Cancelled') continue;
+    const labelParts = [sh.role || 'Shift', sh.time || '', sh.status === 'Filled' ? '(Filled)' : '(Open)'].filter(Boolean);
+    const title = 'Open Shift: ' + labelParts.join(' · ');
+    const isRec = !!(sh.repeat && sh.repeat !== 'None');
+    if (!isRec) {
+      addMatch(sh.date, { kind: 'shift', id: sh.id, title, facId: sh.facId || '', poolId: sh.poolId || '', repeatText: '', isRec: false });
+    } else {
+      let cur = sh.date;
+      let guard = 0;
+      while (cur <= endStr && guard++ < 180) {
+        addMatch(cur, { kind: 'shift', id: sh.id, title, facId: sh.facId || '', poolId: sh.poolId || '', repeatText: repeatLabel(sh), isRec: true });
+        cur = nextDate(cur, sh.repeat, sh.customDays);
+      }
+    }
+  }
+
+  for (const f of state.facilities) {
+    const every = +f.backwashEvery;
+    if (!every || every <= 0) continue;
+    const logs = state.bwLogs.filter(b => b.facId === f.id).sort((a, b) => (a.at < b.at ? 1 : -1));
+    let cur = logs[0] ? addDaysStr(logs[0].at.slice(0, 10), every) : todayStr();
+    let guard = 0;
+    while (cur <= endStr && guard++ < 90) {
+      addMatch(cur, {
+        kind: 'bw',
+        id: f.id,
+        title: `Backwash: ${f.name}`,
+        facId: f.id,
+        poolId: '',
+        repeatText: `Every ${every}d`,
+        isRec: true
+      });
+      cur = addDaysStr(cur, every);
+    }
+  }
+
+  return items.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
+async function fetchWeather() {
+  const { lat, lon, unit, city } = state.weatherCfg;
+  const key = `${lat},${lon},${unit}`;
+  if (weatherCache.key === key && weatherCache.data) return weatherCache.data;
+  const tempUnit = unit === 'C' ? 'celsius' : 'fahrenheit';
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&temperature_unit=${tempUnit}&wind_speed_unit=mph&timezone=auto&forecast_days=5`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Weather unavailable');
+    const json = await res.json();
+    const wxCode = c => {
+      if (c === 0) return 'Clear';
+      if (c <= 3) return 'Partly cloudy';
+      if (c <= 48) return 'Foggy';
+      if (c <= 67) return 'Rain';
+      if (c <= 77) return 'Snow';
+      if (c <= 82) return 'Showers';
+      return 'Storms';
+    };
+    const data = {
+      city,
+      unit: '°' + unit,
+      temp: Math.round(json.current.temperature_2m),
+      desc: wxCode(json.current.weather_code),
+      wind: Math.round(json.current.wind_speed_10m),
+      days: (json.daily.time || []).slice(0, 5).map((d, i) => ({
+        day: i === 0 ? 'Today' : new Date(d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short' }),
+        hi: Math.round(json.daily.temperature_2m_max[i]),
+        lo: Math.round(json.daily.temperature_2m_min[i]),
+        desc: wxCode(json.daily.weather_code[i]),
+        isToday: i === 0
+      }))
+    };
+    weatherCache = { key, data, err: '' };
+    return data;
+  } catch (_) {
+    weatherCache = { key, data: null, err: 'Weather unavailable offline.' };
+    return null;
+  }
+}
+
+/* ---------------- HOME WIDGETS ---------------- */
+
+function renderWidgetBody(w) {
+  const td = todayStr();
+  if (w.type === 'weather') {
+    const wx = weatherCache.data;
+    if (!wx && !weatherCache.err) {
+      fetchWeather().then(() => { if ((location.hash.slice(1) || 'home') === 'home') render(); });
+    }
+    if (!wx) return `<div class="wx-meta"><small>${esc(weatherCache.err || 'Loading forecast…')}</small></div>`;
+    const todayDay = (wx.days && wx.days[0]) || null;
+    const hiLoText = todayDay ? `H ${todayDay.hi}${wx.unit} · L ${todayDay.lo}${wx.unit}` : '';
+    const condBadgeCls = /storm|rain|shower|snow/i.test(wx.desc) ? 'wn' : /clear/i.test(wx.desc) ? 'ok' : 'ac';
+    return `
+      <div class="wx-hero">
+        <div class="wx-hero-left">
+          <div class="wx-temp">${wx.temp}${wx.unit}</div>
+          <div class="wx-meta">
+            <strong>${esc(wx.city)}</strong>
+            <small>Wind ${wx.wind} mph</small>
+            <div class="wx-pills">
+              <span class="pill ${condBadgeCls}">${esc(wx.desc)}</span>
+              ${hiLoText ? `<span class="pill">Today ${esc(hiLoText)}</span>` : ''}
+            </div>
+          </div>
+        </div>
+        <button class="btn-ghost btn-sm" data-edit-wx="1">Location</button>
+      </div>
+      <div class="wx-forecast">
+        ${wx.days.map((d, idx) => {
+          const isToday = d.isToday || idx === 0;
+          const dCls = /storm|rain|shower|snow/i.test(d.desc) ? 'wn' : /clear/i.test(d.desc) ? 'ok' : '';
+          return `<div class="wx-day ${isToday ? 'today' : ''}">
+            <b>${esc(d.day)}</b>
+            <span>${d.hi}${wx.unit} / ${d.lo}${wx.unit}</span>
+            <small class="pill ${dCls}">${esc(d.desc)}</small>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  if (w.type === 'pulse') {
+    const openFacs = state.facilities.filter(f => f.status === 'Open').length;
+    const totalPools = state.facilities.reduce((acc, f) => acc + ((f.pools && f.pools.length) || 0), 0);
+    const outOfSpotFacs = state.facilities.filter(f => ['er', 'wn'].includes(facilityChemHealth(f.id).level)).length;
+    const openShifts = (state.shifts || []).filter(s => s.status === 'Open').length;
+    return `
+      <div class="kpi-row">
+        <div class="kpi"><strong>${openFacs}/${state.facilities.length}</strong><span>Open facilities</span></div>
+        <div class="kpi"><strong>${totalPools}</strong><span>Total pools</span></div>
+        <div class="kpi"><strong style="color:${outOfSpotFacs ? 'var(--er)' : 'var(--ok)'}">${outOfSpotFacs}</strong><span>Chem check needed</span></div>
+        <div class="kpi"><strong style="color:${openShifts ? 'var(--wn)' : 'var(--tx)'}">${openShifts}</strong><span>Open shifts</span></div>
+      </div>
+    `;
+  }
+
+  if (w.type === 'tasks') {
+    const open = state.tasks.filter(t => !t.done).sort((a, b) => (a.due || '9999') < (b.due || '9999') ? -1 : 1);
+    if (!open.length) return `<div class="empty">All tasks complete. <button class="btn-ghost btn-sm" data-modal="task">+ Add task</button></div>`;
+    return `<div class="list">${open.slice(0, 6).map(t => {
+      const rep = repeatLabel(t);
+      return `<div class="row-item">
+        <input type="checkbox" data-toggle-task="${t.id}" style="width:16px;height:16px;cursor:pointer">
+        <div class="row-main clickable" data-modal="task" data-id="${t.id}">
+          <strong>${esc(t.title)}</strong>
+          <small>${esc(facPoolLabel(t.facId, t.poolId))}${rep ? ' · ' + esc(rep) : ''}</small>
+        </div>
+        <span class="pill ${t.due && t.due < td ? 'er' : ''}">${fmtDate(t.due)}</span>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  if (w.type === 'repairs') {
+    const open = state.repairs.filter(r => r.status !== 'Done');
+    if (!open.length) return `<div class="empty">No open work orders. <button class="btn-ghost btn-sm" data-modal="repair">+ Add repair</button></div>`;
+    return `<div class="list">${open.slice(0, 6).map(r => `
+      <div class="row-item clickable" data-modal="repair" data-id="${r.id}">
+        <div class="row-main">
+          <strong>${esc(r.title)}</strong>
+          <small>${esc(facPoolLabel(r.facId, r.poolId))} · ${esc(r.status)}</small>
+        </div>
+        <span class="pill ${r.priority === 'High' ? 'er' : 'wn'}">${esc(r.priority)}</span>
+      </div>
+    `).join('')}</div>`;
+  }
+
+  if (w.type === 'chem') {
+    if (!state.facilities.length) return `<div class="empty">Add a facility to track chemistry.</div>`;
+    return `<div class="list">${state.facilities.map(f => {
+      const h = facilityChemHealth(f.id);
+      return `<div class="row-item clickable" data-open-fac="${f.id}">
+        <div class="row-main"><strong>${esc(f.name)}</strong><small>${(f.pools || []).length} pool(s)</small></div>
+        <span class="pill ${h.cls}">${esc(h.label)}</span>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  if (w.type === 'supplies') {
+    const grouped = {};
+    state.supplies.filter(s => s.status !== 'Received').forEach(s => {
+      const k = (s.item || '').trim().toLowerCase() + '|' + (s.unit || '');
+      if (!grouped[k]) grouped[k] = { item: s.item, unit: s.unit || '', qty: 0 };
+      grouped[k].qty += (+s.qty || 0);
+    });
+    const list = Object.values(grouped);
+    if (!list.length) return `<div class="empty">No open supply needs.</div>`;
+    return `<div class="list">${list.slice(0, 5).map(x => `
+      <div class="row-item">
+        <div class="row-main"><strong>${esc(x.item)}</strong><small>Combined open need</small></div>
+        <span class="pill wn">${x.qty} ${esc(x.unit)}</span>
+      </div>
+    `).join('')}</div>`;
+  }
+  return '';
+}
+
+function viewHome() {
+  return `
+    <div class="head">
+      <div>
+        <h1>Today’s Overview</h1>
+        <p>${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</p>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" data-toggle-custom="1">${customizeHome ? 'Done Customizing' : 'Customize Widgets'}</button>
+        ${customizeHome ? '<button class="btn" data-add-widget="1">+ Add Widget</button>' : '<button class="btn" data-modal="calevent">+ Add Calendar Item</button>'}
+      </div>
+    </div>
+    <div class="widgets-grid">
+      ${state.widgets.map((w, idx) => {
+        const meta = WIDGET_CATALOG[w.type] || { title: 'Widget', span: 6 };
+        const title = w.customTitle || meta.title;
+        const span = w.span || meta.span || 6;
+        return `
+          <section class="card widget w-span-${span} ${customizeHome ? 'customizing' : ''}">
+            <div class="w-head">
+              <div class="w-title">${esc(title)}</div>
+              <div class="w-ctrls">
+                ${customizeHome ? `
+                  <button class="icon-btn" data-move-w="${idx}" data-dir="-1" title="Move up">↑</button>
+                  <button class="icon-btn" data-move-w="${idx}" data-dir="1" title="Move down">↓</button>
+                  <button class="icon-btn" data-cycle-span="${w.id}" title="Toggle width">◫</button>
+                  <button class="icon-btn" data-rename-w="${w.id}" title="Rename">✎</button>
+                  <button class="icon-btn danger" data-rm-w="${w.id}" title="Remove">✕</button>
+                ` : `
+                  ${w.type === 'tasks' ? '<button class="icon-btn" data-modal="task" title="Add task">+</button>' : ''}
+                  ${w.type === 'repairs' ? '<button class="icon-btn" data-modal="repair" title="Add repair">+</button>' : ''}
+                  ${w.type === 'chem' ? '<button class="icon-btn" data-modal="chem" title="Log chemistry">+</button>' : ''}
+                  ${w.type === 'supplies' ? '<button class="icon-btn" data-modal="supply" title="Add supply">+</button>' : ''}
+                `}
+              </div>
+            </div>
+            ${renderWidgetBody(w)}
+          </section>
+        `;
+      }).join('')}
+    </div>
+
+    <section class="home-fac-section">
+      <div class="head" style="margin-bottom:14px">
+        <div>
+          <h2 style="margin:0;font-size:19px;font-weight:700;letter-spacing:-.015em">Facilities at a Glance</h2>
+          <p style="margin:2px 0 0;color:var(--mu);font-size:13px">Status, lockbox codes, per-pool chemistry badges, open shift/repair counts, and quick + Chem logging.</p>
+        </div>
+        <div class="actions">
+          <button class="btn-ghost btn-sm" data-nav="facilities">All Facilities</button>
+          <button class="btn btn-sm" data-modal="fac">+ Add Facility</button>
+        </div>
+      </div>
+      <div class="fac-grid">
+        ${state.facilities.map(f => {
+          const health = facilityChemHealth(f.id);
+          const pools = f.pools || [];
+          const openShifts = (state.shifts || []).filter(s => s.facId === f.id && s.status === 'Open').length;
+          const openRepairs = (state.repairs || []).filter(r => r.facId === f.id && r.status !== 'Done').length;
+          return `
+            <div class="card fac-card" data-open-fac="${f.id}">
+              <div class="fac-banner">
+                ${renderBannerMedia(f)}
+                <span class="pill fac-banner-badge ${f.status === 'Open' ? 'ok' : ''}">${esc(f.status)}</span>
+                ${f.address ? `<div class="fac-banner-loc">${esc(f.address)}</div>` : ''}
+              </div>
+              <div class="fac-body">
+                <div class="fac-top" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                  <div>
+                    <h3>${esc(f.name)}</h3>
+                    <p>${esc(f.manager || 'Unassigned')} · ${pools.length} pool${pools.length === 1 ? '' : 's'}</p>
+                  </div>
+                  <span class="pill ${health.cls}">${esc(health.label)}</span>
+                </div>
+
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px">
+                  <span class="pill">Lockbox: <b>${esc(f.lockbox || '—')}</b></span>
+                  <span class="pill ${openShifts ? 'wn' : ''}">Open Shifts: <b>${openShifts}</b></span>
+                  <span class="pill ${openRepairs ? 'er' : ''}">Repairs: <b>${openRepairs}</b></span>
+                  <span style="flex:1"></span>
+                  <button type="button" class="btn-ghost btn-sm" data-modal="chem" data-fac="${f.id}" onclick="event.stopPropagation()">+ Chem</button>
+                </div>
+
+                ${pools.length ? `
+                  <div class="home-fac-subpills" onclick="event.stopPropagation()">
+                    ${pools.map(p => {
+                      const ph = poolChemHealth(f.id, p.id);
+                      return `<span class="home-pool-pill">
+                        <b>${esc(p.name)}</b>
+                        <span class="pill ${ph.cls}" style="padding:1px 6px;font-size:10.5px">${esc(ph.label)}</span>
+                        <button type="button" class="icon-btn" style="width:20px;height:20px;font-size:11px" data-modal="chem" data-fac="${f.id}" data-pool="${esc(p.id)}" title="Log chemistry for ${esc(p.name)}">+</button>
+                      </span>`;
+                    }).join('')}
+                  </div>
+                ` : `<div class="empty" style="padding:8px">No pools listed yet.</div>`}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+}
+
+/* ---------------- CALENDAR ---------------- */
+
+function renderCalendarGroupList(items) {
+  if (!items.length) return '<div class="empty">No items match the current filters.</div>';
+  const keys = [...state.facilities.map(f => f.id), '__general__'];
+  return keys.map(k => {
+    const groupItems = items.filter(x => k === '__general__' ? !x.facId : x.facId === k);
+    if (!groupItems.length) return '';
+    const title = k === '__general__' ? 'General Events & Tasks (No Specific Facility)' : facName(k);
+    return `
+      <div class="cal-group">
+        <div class="cal-group-hd"><span>${esc(title)}</span><span class="pill">${groupItems.length}</span></div>
+        <div class="cal-group-body">
+          <div class="list">
+            ${groupItems.map(x => `
+              <div class="row-item clickable" data-cal-click="${x.kind}" data-cal-id="${x.id}">
+                <div class="row-main">
+                  <strong>${x.isRec ? '↻ ' : ''}${esc(x.title)}</strong>
+                  <small>${esc(facPoolLabel(x.facId, x.poolId))}${x.repeatText ? ' · ' + esc(x.repeatText) : ''}</small>
+                </div>
+                <span class="pill">${fmtDate(x.date)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function viewCalendar() {
+  const now = new Date();
+  const viewDate = new Date(now.getFullYear(), now.getMonth() + calMonthOffset, 1);
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+  const monthTitle = viewDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+  const firstDow = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const prevMonthDays = new Date(year, month, 0).getDate();
+
+  const cells = [];
+  for (let i = firstDow - 1; i >= 0; i--) {
+    const d = new Date(year, month - 1, prevMonthDays - i);
+    cells.push({ dateStr: toYmd(d), dayNum: d.getDate(), muted: true });
+  }
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = new Date(year, month, day);
+    cells.push({ dateStr: toYmd(d), dayNum: day, muted: false });
+  }
+  while (cells.length % 7 !== 0) {
+    const nextIdx = cells.length - (firstDow + daysInMonth) + 1;
+    const d = new Date(year, month + 1, nextIdx);
+    cells.push({ dateStr: toYmd(d), dayNum: d.getDate(), muted: true });
+  }
+
+  const matchesFilter = item => {
+    if (calFilterFac === '__general__') {
+      if (item.facId) return false;
+    } else if (calFilterFac && item.facId !== calFilterFac) {
+      return false;
+    }
+    if (!calFilterType) return true;
+    if (calFilterType === 'general') return !item.facId;
+    if (calFilterType === 'recurring') return !!item.isRec;
+    return item.kind === calFilterType;
+  };
+
+  const rangeStart = cells[0].dateStr;
+  const rangeEnd = cells[cells.length - 1].dateStr;
+  const allItems = expandCalendarItems(rangeStart, rangeEnd).filter(matchesFilter);
+  const byDate = {};
+  for (const it of allItems) {
+    if (!byDate[it.date]) byDate[it.date] = [];
+    byDate[it.date].push(it);
+  }
+
+  const upcomingItems = expandCalendarItems(todayStr(), addDaysStr(todayStr(), 14)).filter(matchesFilter);
+
+  const td = todayStr();
+  const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  return `
+    <div class="head">
+      <div><h1>Calendar</h1><p>Facility &amp; general events, tasks, recurring tasks, backwashes, and open shifts.</p></div>
+      <div class="actions">
+        <button class="btn-ghost" data-modal="shift">+ Add Shift</button>
+        <button class="btn-ghost" data-modal="task">+ Task / Recurring</button>
+        <button class="btn" data-modal="calevent">+ Add Event</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px">
+      <div class="cal-toolbar">
+        <div class="actions">
+          <button class="btn-ghost btn-sm" data-cal-shift="-1">← Prev</button>
+          <button class="btn-ghost btn-sm" data-cal-today="1">Today</button>
+          <button class="btn-ghost btn-sm" data-cal-shift="1">Next →</button>
+          <strong style="font-size:16px;margin-left:6px">${esc(monthTitle)}</strong>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px">
+          <span class="pill ac">Event</span>
+          <span class="pill ok">Task / Recurring</span>
+          <span class="pill wn">Backwash</span>
+          <span class="pill" style="background:rgba(181,101,29,.14);color:#b5651d">Open Shift</span>
+        </div>
+      </div>
+
+      <div class="cal-filters">
+        <select id="calFacFilter">
+          <option value="">All Facilities &amp; General</option>
+          <option value="__general__" ${calFilterFac === '__general__' ? 'selected' : ''}>General / Non-Facility Only</option>
+          ${state.facilities.map(f => `<option value="${f.id}" ${calFilterFac === f.id ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}
+        </select>
+        <select id="calTypeFilter">
+          <option value="">All Items</option>
+          <option value="recurring" ${calFilterType === 'recurring' ? 'selected' : ''}>Recurring Items Only</option>
+          <option value="general" ${calFilterType === 'general' ? 'selected' : ''}>General Events &amp; Tasks</option>
+          <option value="task" ${calFilterType === 'task' ? 'selected' : ''}>Tasks</option>
+          <option value="custom" ${calFilterType === 'custom' ? 'selected' : ''}>Events</option>
+          <option value="shift" ${calFilterType === 'shift' ? 'selected' : ''}>Open Shifts</option>
+          <option value="bw" ${calFilterType === 'bw' ? 'selected' : ''}>Backwashes</option>
+        </select>
+        <select id="calGroupSelect">
+          <option value="none" ${calGroupMode === 'none' ? 'selected' : ''}>List by Date</option>
+          <option value="facility" ${calGroupMode === 'facility' ? 'selected' : ''}>Group by Facility &amp; General</option>
+        </select>
+      </div>
+
+      <div class="cal-grid" style="margin-bottom:6px">
+        ${dows.map(d => `<div class="cal-dow">${d}</div>`).join('')}
+      </div>
+
+      <div class="cal-grid">
+        ${cells.map(c => {
+          const evs = byDate[c.dateStr] || [];
+          const isToday = c.dateStr === td;
+          return `
+            <div class="cal-day ${c.muted ? 'muted' : ''} ${isToday ? 'today' : ''}">
+              <div class="cal-day-num">
+                <span>${c.dayNum}</span>
+                <button type="button" class="icon-btn" style="width:20px;height:20px;font-size:11px" data-modal="calevent" data-date="${c.dateStr}" title="Add item on ${c.dateStr}">+</button>
+              </div>
+              ${evs.map(e => `
+                <div class="cal-ev ${e.kind}" data-cal-click="${e.kind}" data-cal-id="${e.id}" title="${esc(e.title)} (${esc(facName(e.facId))})${e.repeatText ? ' · ' + esc(e.repeatText) : ''}">
+                  ${e.isRec ? '↻ ' : ''}${esc(e.title)}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div style="margin-top:20px">
+        <div class="w-head"><div class="w-title">Upcoming Schedule (Next 14 Days)</div><span class="pill">${upcomingItems.length} item(s)</span></div>
+        ${calGroupMode === 'facility'
+          ? renderCalendarGroupList(upcomingItems)
+          : (upcomingItems.length ? `<div class="list" style="margin-top:10px">${upcomingItems.map(x => `
+              <div class="row-item clickable" data-cal-click="${x.kind}" data-cal-id="${x.id}">
+                <div class="row-main">
+                  <strong>${x.isRec ? '↻ ' : ''}${esc(x.title)}</strong>
+                  <small>${esc(facPoolLabel(x.facId, x.poolId))}${x.repeatText ? ' · ' + esc(x.repeatText) : ''}</small>
+                </div>
+                <span class="pill">${fmtDate(x.date)}</span>
+              </div>
+            `).join('')}</div>` : '<div class="empty">Nothing scheduled in the next 14 days.</div>')}
+      </div>
+    </div>
+  `;
+}
+
+function toYmd(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+/* ---------------- FACILITIES, POOLS & CHEMISTRY ---------------- */
+
+function renderBannerMedia(fac) {
+  if (fac.bannerPhoto) {
+    return `<img src="${esc(fac.bannerPhoto)}" alt="${esc(fac.name)}">`;
+  }
+  if (fac.address) {
+    const q = encodeURIComponent(fac.address);
+    return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#174b5e,#236b7a);color:#e6f4f7;font-size:12.5px;padding:12px;text-align:center">
+      <span>Google Maps location: ${esc(fac.address)} · <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener" style="text-decoration:underline;color:#fff">Open in Google Maps</a></span>
+    </div>`;
+  }
+  return '';
+}
+
+function renderPoolChemStrip(facId, poolId) {
+  return `<div class="chem-strip">
+    ${CHEM_PARAMS.map(p => {
+      const latest = latestChemForPool(facId, poolId, p.key);
+      const st = latest ? assessChemValue(p.key, latest.value) : { state: 'none', text: '—' };
+      const color = st.state === 'er' ? 'var(--er)' : st.state === 'wn' ? 'var(--wn)' : st.state === 'ok' ? 'var(--ok)' : 'var(--mu)';
+      return `<div class="chem-cell">
+        <div><span>${esc(p.label)}</span><b style="color:${color}">${latest ? esc(latest.value) + ' ' + p.unit : 'No log'}</b></div>
+        <span class="pill ${st.state === 'none' ? '' : st.state}" style="font-size:11px;padding:1px 7px">${latest ? (st.state === 'ok' ? 'Good' : st.state === 'wn' ? 'Low' : 'High') : '—'}</span>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function viewFacilities() {
+  return `
+    <div class="head">
+      <div><h1>Facilities</h1><p>Lockbox codes, multiple pools with per-pool chemistry, and open shift coverage.</p></div>
+      <div class="actions">
+        <button class="btn-ghost" data-modal="shift">+ Add Open Shift</button>
+        <button class="btn-ghost" data-modal="chem">+ Log Chemistry</button>
+        <button class="btn" data-modal="fac">+ Add Facility</button>
+      </div>
+    </div>
+    <div class="fac-grid">
+      ${state.facilities.map(f => {
+        const health = facilityChemHealth(f.id);
+        const pools = f.pools || [];
+        const openShifts = (state.shifts || []).filter(s => s.facId === f.id && s.status === 'Open').length;
+        return `
+          <div class="card fac-card" data-open-fac="${f.id}">
+            <div class="fac-banner">
+              ${renderBannerMedia(f)}
+              <span class="pill fac-banner-badge ${f.status === 'Open' ? 'ok' : ''}">${esc(f.status)}</span>
+              ${f.address ? `<div class="fac-banner-loc">${esc(f.address)}</div>` : ''}
+            </div>
+            <div class="fac-body">
+              <div class="fac-top" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                <div>
+                  <h3>${esc(f.name)}</h3>
+                  <p>${esc(f.manager || 'Unassigned')} · ${pools.length} pool${pools.length === 1 ? '' : 's'}</p>
+                </div>
+                <span class="pill ${health.cls}">${esc(health.label)}</span>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px">
+                <span class="pill">Lockbox: <b>${esc(f.lockbox || '—')}</b></span>
+                <span class="pill ${openShifts ? 'wn' : ''}">Open Shifts: <b>${openShifts}</b></span>
+              </div>
+
+              ${pools.length ? pools.map(p => `
+                <div class="pool-section-box" onclick="event.stopPropagation()">
+                  <div class="pool-section-head">
+                    <div>
+                      <strong style="font-size:13px">${esc(p.name)}</strong>
+                      <small style="color:var(--mu)">${esc(p.kind || 'Pool')}${p.volume ? ' · ' + Number(p.volume).toLocaleString() + ' gal' : ''}</small>
+                    </div>
+                    <button type="button" class="btn-ghost btn-sm" data-modal="chem" data-fac="${f.id}" data-pool="${esc(p.id)}">+ Chem</button>
+                  </div>
+                  ${renderPoolChemStrip(f.id, p.id)}
+                </div>
+              `).join('') : `<div class="empty" style="padding:10px">No pools listed yet.</div>`}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderPoolDetailSection(facId, pool) {
+  const pid = pool ? pool.id : '';
+  const title = pool ? pool.name : 'Facility-Wide / General Readings';
+  const subtitle = pool
+    ? `${esc(pool.kind || 'Pool')}${pool.volume ? ' · ' + Number(pool.volume).toLocaleString() + ' gal' : ''}`
+    : 'Readings logged without a specific sub-pool';
+  const health = poolChemHealth(facId, pid);
+
+  return `
+    <div class="card widget w-span-6">
+      <div class="w-head">
+        <div>
+          <div class="w-title">${esc(title)}</div>
+          <small style="color:var(--mu)">${subtitle}</small>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="pill ${health.cls}">${esc(health.label)}</span>
+          <button class="btn-ghost btn-sm" data-modal="chem" data-fac="${facId}" data-pool="${esc(pid)}">+ Log Chem</button>
+        </div>
+      </div>
+      <div class="list">
+        ${CHEM_PARAMS.map(p => {
+          const latest = latestChemForPool(facId, pid, p.key);
+          const r = rangeFor(p.key);
+          const st = latest ? assessChemValue(p.key, latest.value) : { state: 'none', text: 'Not logged' };
+          return `<div class="row-item">
+            <div class="row-main">
+              <strong>${esc(p.label)} (${r.unit})</strong>
+              <small>Target: ${r.min}–${r.max} ${r.unit}${latest ? ' · Updated ' + fmtDate(latest.at) + (latest.by ? ' by ' + latest.by : '') : ''}</small>
+            </div>
+            <span class="pill ${st.state === 'none' ? '' : st.state}">${esc(latest ? latest.value + ' ' + r.unit : 'No log')}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function viewFacilityDetail(id) {
+  const f = getFac(id);
+  if (!f) return `<div class="card empty">Facility not found.</div>`;
+  const sop = f.sop || {};
+  const pools = f.pools || [];
+  const health = facilityChemHealth(f.id);
+  const facShifts = (state.shifts || []).filter(s => s.facId === f.id);
+
+  return `
+    <div style="margin-bottom:12px"><button class="btn-ghost btn-sm" data-nav="facilities">← All Facilities</button></div>
+    <div class="card detail-hero">
+      <div class="detail-banner">${renderBannerMedia(f)}</div>
+      <div class="detail-hero-body">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <h1 style="margin:0">${esc(f.name)}</h1>
+            <span class="pill ${f.status === 'Open' ? 'ok' : ''}">${esc(f.status)}</span>
+            <span class="pill ${health.cls}">${esc(health.label)}</span>
+          </div>
+          <p style="margin:4px 0 0;color:var(--mu)">${esc(f.address || 'No address')} · Manager: ${esc(f.manager || 'Unassigned')}</p>
+        </div>
+        <div class="actions">
+          ${f.address ? `<a class="btn-ghost" href="${googleMapsSearchUrl(f.address)}" target="_blank" rel="noopener">Google Maps</a>` : ''}
+          <button class="btn-ghost" data-modal="fac" data-id="${f.id}">Edit Facility</button>
+          <button class="btn-ghost" data-modal="shift" data-fac="${f.id}">+ Add Shift</button>
+          <button class="btn" data-modal="chem" data-fac="${f.id}">+ Log Chemistry</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:14px 18px;margin-bottom:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+      <div><small style="color:var(--mu);display:block;font-size:11px;text-transform:uppercase">Lockbox Code</small><strong style="font-size:16px">${f.lockbox ? `<code>${esc(f.lockbox)}</code>` : '—'}</strong></div>
+      <div><small style="color:var(--mu);display:block;font-size:11px;text-transform:uppercase">Pools</small><strong style="font-size:16px">${pools.length}</strong></div>
+      <div><small style="color:var(--mu);display:block;font-size:11px;text-transform:uppercase">Open Shifts</small><strong style="font-size:16px">${facShifts.filter(s => s.status === 'Open').length}</strong></div>
+      <div><small style="color:var(--mu);display:block;font-size:11px;text-transform:uppercase">Backwash Interval</small><strong style="font-size:16px">${f.backwashEvery ? `Every ${esc(f.backwashEvery)}d` : 'Manual / Off'}</strong></div>
+      ${f.notes ? `<div style="flex:1;min-width:200px"><small style="color:var(--mu);display:block;font-size:11px;text-transform:uppercase">Notes</small><span>${esc(f.notes)}</span></div>` : ''}
+    </div>
+
+    <div class="tabs">
+      <button class="${activeFacTab === 'ops' ? 'on' : ''}" data-ftab="ops">Pools, Chemistry &amp; Shifts</button>
+      <button class="${activeFacTab === 'sop' ? 'on' : ''}" data-ftab="sop">SOPs</button>
+    </div>
+
+    ${activeFacTab === 'sop' ? `
+      <div class="head"><div><h2>Standard Operating Procedures</h2><p>Site-specific deck, filtration, and safety steps.</p></div><button class="btn" data-edit-sop="${f.id}">Edit SOPs</button></div>
+      <div class="sop-grid">
+        ${SOP_BLOCKS.map(([k, label, ph]) => `
+          <div class="card sop-card">
+            <h3>${esc(label)}</h3>
+            <p>${esc(sop[k] || ph)}</p>
+          </div>
+        `).join('')}
+      </div>
+    ` : `
+      <div class="head" style="margin-bottom:12px">
+        <div><h2 style="margin:0;font-size:17px">Pool Chemistry Sections</h2><p style="margin:2px 0 0;color:var(--mu);font-size:13px">Each pool tracks its own periodic chemical parameters and targets.</p></div>
+        <button class="btn-ghost btn-sm" data-modal="fac" data-id="${f.id}">Manage Pools</button>
+      </div>
+      <div class="widgets-grid">
+        ${pools.length
+          ? pools.map(p => renderPoolDetailSection(f.id, p)).join('')
+          : renderPoolDetailSection(f.id, null)}
+      </div>
+
+      <div class="head" style="margin:24px 0 12px">
+        <div><h2 style="margin:0;font-size:17px">Shifts Needing Filled (${facShifts.filter(s => s.status === 'Open').length} Open)</h2><p style="margin:2px 0 0;color:var(--mu);font-size:13px">Role, date, and shift time for coverage needed at ${esc(f.name)}.</p></div>
+        <button class="btn btn-sm" data-modal="shift" data-fac="${f.id}">+ Add Shift</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table>
+          <thead><tr><th>Role</th><th>Pool</th><th>Date</th><th>Time</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>
+            ${facShifts.map(s => `
+              <tr class="row-click" data-modal="shift" data-id="${s.id}">
+                <td><b>${esc(s.role)}</b></td>
+                <td>${esc(poolName(f.id, s.poolId) || 'Facility')}</td>
+                <td>${fmtDate(s.date)}</td>
+                <td>${esc(s.time || '—')}</td>
+                <td><span class="pill ${s.status === 'Open' ? 'wn' : s.status === 'Filled' ? 'ok' : ''}">${esc(s.status)}</span></td>
+                <td>${esc(s.notes || '—')}</td>
+              </tr>
+            `).join('') || '<tr><td colspan="6" class="empty">No shifts logged for this facility yet.</td></tr>'}
+          </tbody>
+        </table></div>
+      </div>
+    `}
+  `;
+}
+
+function viewLogs() {
+  return `
+    <div class="head">
+      <div><h1>Chemistry &amp; Backwash</h1><p>Cyanuric Acid, Calcium Hardness, Total Alkalinity, Phosphates, and filter backwashes.</p></div>
+      <div class="actions">
+        <button class="btn-ghost" data-modal="bw">+ Log Backwash</button>
+        <button class="btn" data-modal="chem">+ Log Chemistry</button>
+      </div>
+    </div>
+    <div class="widgets-grid">
+      <div class="card widget w-span-8">
+        <div class="w-head"><div class="w-title">Chemistry Readings</div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Facility &amp; Pool</th><th>Parameter</th><th>Reading</th><th>Target</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody>
+            ${state.chemLogs.map(c => {
+              const r = rangeFor(c.param);
+              const st = assessChemValue(c.param, c.value);
+              return `<tr class="row-click" data-modal="chem" data-id="${c.id}">
+                <td>${esc(facPoolLabel(c.facId, c.poolId))}</td>
+                <td>${esc(r.label)}</td>
+                <td><b>${esc(c.value)} ${esc(r.unit)}</b></td>
+                <td>${r.min}–${r.max} ${esc(r.unit)}</td>
+                <td><span class="pill ${st.state}">${esc(st.text)}</span></td>
+                <td>${fmtDate(c.at)}</td>
+              </tr>`;
+            }).join('') || '<tr><td colspan="6" class="empty">No chemistry logs yet.</td></tr>'}
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card widget w-span-4">
+        <div class="w-head"><div class="w-title">Backwash Log</div></div>
+        <div class="list">
+          ${state.bwLogs.map(b => `
+            <div class="row-item clickable" data-modal="bw" data-id="${b.id}">
+              <div class="row-main"><strong>${esc(facPoolLabel(b.facId, b.poolId))} — ${esc(b.filter)}</strong><small>${fmtDate(b.at)} · ${esc(b.notes || '')}</small></div>
+            </div>
+          `).join('') || '<div class="empty">No backwash logs yet.</div>'}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function viewWork() {
+  return `
+    <div class="head">
+      <div><h1>Tasks &amp; Repairs</h1><p>Recurring/one-off tasks, facility work orders, and shifts needing filled.</p></div>
+      <div class="actions">
+        <button class="btn-ghost" data-modal="shift">+ Add Shift</button>
+        <button class="btn-ghost" data-modal="repair">+ Add Repair</button>
+        <button class="btn" data-modal="task">+ Add Task</button>
+      </div>
+    </div>
+    <div class="widgets-grid">
+      <div class="card widget w-span-6">
+        <div class="w-head"><div class="w-title">Tasks</div></div>
+        <div class="list">
+          ${state.tasks.map(t => {
+            const rep = repeatLabel(t);
+            return `<div class="row-item">
+              <input type="checkbox" ${t.done ? 'checked' : ''} data-toggle-task="${t.id}" style="width:16px;height:16px;cursor:pointer">
+              <div class="row-main clickable" data-modal="task" data-id="${t.id}" style="${t.done ? 'opacity:.55;text-decoration:line-through' : ''}">
+                <strong>${esc(t.title)}</strong>
+                <small>${esc(facPoolLabel(t.facId, t.poolId))}${rep ? ' · ' + esc(rep) : ''}</small>
+              </div>
+              <span class="pill">${fmtDate(t.due)}</span>
+            </div>`;
+          }).join('') || '<div class="empty">No tasks yet.</div>'}
+        </div>
+      </div>
+
+      <div class="card widget w-span-6">
+        <div class="w-head"><div class="w-title">Work Orders</div></div>
+        <div class="list">
+          ${state.repairs.map(r => `
+            <div class="row-item clickable" data-modal="repair" data-id="${r.id}">
+              <div class="row-main"><strong>${esc(r.title)}</strong><small>${esc(facPoolLabel(r.facId, r.poolId))} · ${esc(r.notes || '')}</small></div>
+              <span class="pill ${r.status === 'Done' ? 'ok' : r.priority === 'High' ? 'er' : 'wn'}">${esc(r.status)}</span>
+            </div>
+          `).join('') || '<div class="empty">No repairs logged.</div>'}
+        </div>
+      </div>
+
+      <div class="card widget w-span-12">
+        <div class="w-head"><div class="w-title">Shifts Needing Filled</div><button class="btn-ghost btn-sm" data-modal="shift">+ Add Shift</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Facility</th><th>Pool</th><th>Role</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+          <tbody>
+            ${(state.shifts || []).map(s => `
+              <tr class="row-click" data-modal="shift" data-id="${s.id}">
+                <td>${esc(facName(s.facId))}</td>
+                <td>${esc(poolName(s.facId, s.poolId) || '—')}</td>
+                <td><b>${esc(s.role)}</b></td>
+                <td>${fmtDate(s.date)}</td>
+                <td>${esc(s.time || '—')}</td>
+                <td><span class="pill ${s.status === 'Open' ? 'wn' : s.status === 'Filled' ? 'ok' : ''}">${esc(s.status)}</span></td>
+              </tr>
+            `).join('') || '<tr><td colspan="6" class="empty">No shifts scheduled yet.</td></tr>'}
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  `;
+}
+
+function viewSupplies() {
+  return `
+    <div class="head">
+      <div><h1>Supplies</h1><p>Track chemicals, parts, and restock requests.</p></div>
+      <button class="btn" data-modal="supply">+ Add Supply Item</button>
+    </div>
+    <div class="card">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Item</th><th>Facility</th><th>Quantity</th><th>Status</th></tr></thead>
+        <tbody>
+          ${state.supplies.map(s => `
+            <tr class="row-click" data-modal="supply" data-id="${s.id}">
+              <td>${esc(s.item)}</td>
+              <td>${esc(facName(s.facId))}</td>
+              <td>${esc(s.qty)} ${esc(s.unit || '')}</td>
+              <td><span class="pill ${s.status === 'Received' ? 'ok' : s.status === 'Ordered' ? 'wn' : ''}">${esc(s.status)}</span></td>
+            </tr>
+          `).join('') || '<tr><td colspan="4" class="empty">No supply items.</td></tr>'}
+        </tbody>
+      </table></div>
+    </div>
+  `;
+}
+
+function viewSettings() {
+  return `
+    <div class="head"><div><h1>Settings</h1><p>Company branding, desired chemical ranges, theme, and data backup.</p></div></div>
+    <div class="widgets-grid">
+      <div class="card widget w-span-6">
+        <div class="w-head"><div class="w-title">Company Name &amp; Logo</div></div>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--mu)">Company Name
+          <input id="setCompanyName" value="${esc(state.companyName || '')}" placeholder="e.g. Wade Aquatics" style="background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;color:var(--tx)">
+        </label>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <label class="btn-ghost" style="cursor:pointer">Upload Logo Image<input type="file" id="setLogoFile" accept="image/*" hidden></label>
+          <input id="setLogoUrl" value="${esc((state.companyLogo || '').startsWith('data:') ? '' : (state.companyLogo || ''))}" placeholder="Or paste logo image URL" style="flex:1;min-width:180px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;color:var(--tx)">
+          ${state.companyLogo ? '<button type="button" class="btn-ghost btn-sm btn-danger" id="clearLogoBtn">Remove Logo</button>' : ''}
+        </div>
+        <button type="button" class="btn" id="saveBrandBtn" style="align-self:flex-start">Save Branding</button>
+      </div>
+
+      <div class="card widget w-span-6">
+        <div class="w-head"><div class="w-title">Appearance, Weather &amp; Backup</div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mu)">Theme
+            <select id="setTheme" style="background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;color:var(--tx)">
+              <option value="auto" ${state.theme === 'auto' ? 'selected' : ''}>System default</option>
+              <option value="light" ${state.theme === 'light' ? 'selected' : ''}>Light</option>
+              <option value="dark" ${state.theme === 'dark' ? 'selected' : ''}>Dark</option>
+              <option value="aquatic" ${state.theme === 'aquatic' ? 'selected' : ''}>Aquatic (Giant Sea Critters &amp; Nautical)</option>
+              <option value="retro" ${state.theme === 'retro' ? 'selected' : ''}>Retro (Arcade &amp; Pixel Characters)</option>
+              <option value="nyse" ${state.theme === 'nyse' ? 'selected' : ''}>Modern NYSE (Trading Floor &amp; Ticker)</option>
+              <option value="cartoon_jungle" ${state.theme === 'cartoon_jungle' ? 'selected' : ''}>Cartoon Safari (Big Jungle Pals)</option>
+              <option value="cosmic_comic" ${state.theme === 'cosmic_comic' ? 'selected' : ''}>Cosmic Comic (Bold Space &amp; Aliens)</option>
+            </select>
+          </label>
+          <button class="btn-ghost" data-edit-wx="1" style="margin-top:16px">Weather Settings</button>
+        </div>
+        <div class="actions" style="margin-top:4px">
+          <button class="btn-ghost" id="exportJson">Export JSON</button>
+          <label class="btn-ghost" style="cursor:pointer">Import JSON<input type="file" id="importJson" accept=".json" hidden></label>
+          <button class="btn-ghost btn-danger" id="resetDemo">Reset Sample Data</button>
+        </div>
+      </div>
+
+      <div class="card widget w-span-12">
+        <div class="w-head">
+          <div>
+            <div class="w-title">Desired Chemical Ranges</div>
+            <small style="color:var(--mu)">Set target min/max values for each parameter. All readings and facility alerts update immediately.</small>
+          </div>
+          <button type="button" class="btn" id="saveRangesBtn">Save Ranges</button>
+        </div>
+        <div class="range-grid">
+          ${CHEM_PARAMS.map(p => {
+            const r = rangeFor(p.key);
+            return `
+              <div class="range-card">
+                <strong>${esc(p.label)} (${esc(p.unit)})</strong>
+                <div class="range-inputs">
+                  <label>Min (${esc(p.unit)})<input type="number" step="any" data-rng-min="${p.key}" value="${esc(r.min)}"></label>
+                  <label>Max (${esc(p.unit)})<input type="number" step="any" data-rng-max="${p.key}" value="${esc(r.max)}"></label>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  const hash = location.hash.slice(1) || 'home';
+  document.querySelectorAll('#mainNav button').forEach(b => {
+    const nav = b.dataset.nav;
+    b.classList.toggle('on', hash === nav || (nav === 'facilities' && hash.startsWith('fac-')));
+  });
+  let html = '';
+  if (hash === 'home') html = viewHome();
+  else if (hash === 'facilities') html = viewFacilities();
+  else if (hash.startsWith('fac-')) html = viewFacilityDetail(hash.slice(4));
+  else if (hash === 'calendar') html = viewCalendar();
+  else if (hash === 'logs') html = viewLogs();
+  else if (hash === 'work') html = viewWork();
+  else if (hash === 'supplies') html = viewSupplies();
+  else if (hash === 'settings') html = viewSettings();
+  else html = viewHome();
+  $('#app').innerHTML = html;
+}
+
+/* ---------------- MODALS & FORM HELPERS ---------------- */
+
+function poolSelectHtml(facId, selectedPoolId, includeFacilityOption = true) {
+  const f = getFac(facId);
+  const pools = (f && f.pools) || [];
+  const head = includeFacilityOption ? `<option value="">Whole Facility / General</option>` : '';
+  return head + pools.map(p => `<option value="${p.id}" ${p.id === selectedPoolId ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+}
+
+function repeatSelectHtml(selectedRepeat, customDays) {
+  const opts = ['None', 'Daily', 'Weekly', 'Biweekly', 'Monthly', 'Custom'];
+  return `
+    <label>Repeat<select name="repeat" id="repRepeatSel">${opts.map(o => `<option ${selectedRepeat === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+    <label id="repCustomBox" style="${selectedRepeat === 'Custom' ? '' : 'display:none'}">Every X Days<input type="number" min="1" name="customDays" value="${esc(customDays || 3)}"></label>
+  `;
+}
+
+function openModal(type, id, presetFac, presetDate, presetPool) {
+  const dlg = $('#modal');
+  const facOpts = (selId) => state.facilities.map(f => `<option value="${f.id}" ${f.id === selId ? 'selected' : ''}>${esc(f.name)}</option>`).join('');
+
+  if (type === 'fac') {
+    const r = getFac(id) || {
+      name: '', address: '', bannerPhoto: '', lockbox: '', status: 'Open', manager: '',
+      pools: [{ id: uid(), name: 'Main Pool', kind: 'Lap / Rec', volume: '' }],
+      backwashEvery: 7, notes: '', sop: {}
+    };
+    const poolsText = (r.pools || []).map(p => `${p.name} | ${p.kind || 'Pool'} | ${p.volume || ''}`).join('\n');
+    dlg.innerHTML = `<form><div class="dlg-hd"><span>${id ? 'Edit Facility' : 'New Facility'}</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+      <div class="dlg-body">
+        <label class="full">Facility Name<input name="name" required value="${esc(r.name)}"></label>
+        <label class="full">Street Address (used for Google Maps banner)<input name="address" value="${esc(r.address || '')}" placeholder="123 Poolside Dr, City, State ZIP"></label>
+        <label>Lockbox Code<input name="lockbox" value="${esc(r.lockbox || '')}" placeholder="e.g. 4821"></label>
+        <label>Status<select name="status">${['Open','Winterized','Seasonal'].map(o => `<option ${r.status === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+        <label>Pool Manager<input name="manager" value="${esc(r.manager || '')}"></label>
+        <label>Backwash Interval (days)<input type="number" min="0" name="backwashEvery" value="${esc(r.backwashEvery ?? 7)}"></label>
+        <label class="full">Banner Photo URL or Upload<input name="bannerPhoto" value="${esc((r.bannerPhoto || '').startsWith('data:') ? '' : (r.bannerPhoto || ''))}" placeholder="Optional photo URL (or pick file below)"><input type="file" id="facBannerFile" accept="image/*" style="margin-top:6px"></label>
+        <label class="full">Pools at Facility (one per line: Name | Type | Gallons)<textarea name="poolsRaw" rows="3" placeholder="Lap Pool | Lap | 150000\nBaby Pool | Wading | 10000">${esc(poolsText)}</textarea></label>
+        <label class="full">Notes<textarea name="notes" rows="2">${esc(r.notes || '')}</textarea></label>
+      </div>
+      <div class="dlg-ft">${id ? '<button type="button" class="btn-ghost btn-danger" id="mDel">Delete</button>' : ''}<span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save</button></div></form>`;
+
+    let uploadedBannerData = (r.bannerPhoto || '').startsWith('data:') ? r.bannerPhoto : '';
+    $('#facBannerFile').onchange = async ev => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const fr = new FileReader();
+      fr.onload = () => { uploadedBannerData = fr.result; toast('Photo attached'); };
+      fr.readAsDataURL(file);
+    };
+
+    dlg.querySelector('form').onsubmit = ev => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const existingByName = new Map((r.pools || []).map(p => [p.name.toLowerCase(), p.id]));
+      const pools = (fd.get('poolsRaw') || '').split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+        const [pName, pKind, pVol] = line.split('|').map(s => (s || '').trim());
+        return {
+          id: existingByName.get((pName || '').toLowerCase()) || uid(),
+          name: pName || 'Pool',
+          kind: pKind || 'Pool',
+          volume: pVol || ''
+        };
+      });
+      const urlVal = (fd.get('bannerPhoto') || '').trim();
+      const item = {
+        ...r,
+        id: r.id || uid(),
+        name: fd.get('name').trim(),
+        address: fd.get('address').trim(),
+        lockbox: fd.get('lockbox').trim(),
+        bannerPhoto: urlVal || uploadedBannerData || '',
+        status: fd.get('status'),
+        manager: fd.get('manager').trim(),
+        backwashEvery: +fd.get('backwashEvery') || 0,
+        pools,
+        notes: fd.get('notes').trim(),
+        sop: r.sop || {}
+      };
+      const idx = state.facilities.findIndex(x => x.id === item.id);
+      if (idx < 0) state.facilities.push(item); else state.facilities[idx] = item;
+      syncFacilityRelations(item);
+      saveState(); dlg.close(); render(); toast('Facility & related records updated');
+    };
+  } else if (type === 'shift') {
+    const defFac = presetFac || (state.facilities[0] && state.facilities[0].id) || '';
+    const r = (state.shifts || []).find(x => x.id === id) || { facId: defFac, poolId: presetPool || '', role: 'Lifeguard', date: presetDate || todayStr(), time: '08:00 - 16:00', repeat: 'None', customDays: 7, status: 'Open', notes: '' };
+    dlg.innerHTML = `<form><div class="dlg-hd"><span>${id ? 'Edit Open Shift' : 'Add Shift Needing Filled'}</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+      <div class="dlg-body">
+        <label>Facility<select name="facId" id="shFacSel" required>${facOpts(r.facId)}</select></label>
+        <label>Pool<select name="poolId" id="shPoolSel">${poolSelectHtml(r.facId, r.poolId)}</select></label>
+        <label>Shift Role<select name="role">${SHIFT_ROLES.map(o => `<option ${r.role === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+        <label>Status<select name="status">${['Open','Filled','Cancelled'].map(o => `<option ${r.status === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+        <label>Shift Date<input type="date" name="date" required value="${esc(r.date || '')}"></label>
+        <label>Shift Time<input name="time" required value="${esc(r.time || '')}" placeholder="e.g. 09:00 - 17:00"></label>
+        ${repeatSelectHtml(r.repeat, r.customDays)}
+        <label class="full">Notes<textarea name="notes" rows="2">${esc(r.notes || '')}</textarea></label>
+      </div>
+      <div class="dlg-ft">${id ? '<button type="button" class="btn-ghost btn-danger" id="mDel">Delete</button>' : ''}<span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save</button></div></form>`;
+    $('#shFacSel').onchange = ev => { $('#shPoolSel').innerHTML = poolSelectHtml(ev.target.value, ''); };
+    $('#repRepeatSel').onchange = ev => { $('#repCustomBox').style.display = ev.target.value === 'Custom' ? '' : 'none'; };
+    dlg.querySelector('form').onsubmit = ev => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const item = {
+        ...r,
+        id: r.id || uid(),
+        facId: fd.get('facId'),
+        poolId: fd.get('poolId'),
+        role: fd.get('role'),
+        date: fd.get('date'),
+        time: fd.get('time').trim(),
+        repeat: fd.get('repeat'),
+        customDays: +fd.get('customDays') || 7,
+        status: fd.get('status'),
+        notes: fd.get('notes').trim()
+      };
+      const idx = state.shifts.findIndex(x => x.id === item.id);
+      if (idx < 0) state.shifts.unshift(item); else state.shifts[idx] = item;
+      saveState(); dlg.close(); render(); toast('Shift saved');
+    };
+  } else if (type === 'calevent') {
+    const r = (state.calEvents || []).find(x => x.id === id) || { title: '', date: presetDate || todayStr(), facId: presetFac || '', poolId: '', repeat: 'None', customDays: 7, notes: '' };
+    dlg.innerHTML = `<form><div class="dlg-hd"><span>${id ? 'Edit Calendar Item' : 'New Calendar Item'}</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+      <div class="dlg-body">
+        <label class="full">Title<input name="title" required value="${esc(r.title)}"></label>
+        <label>Date<input type="date" name="date" required value="${esc(r.date || '')}"></label>
+        <label>Facility<select name="facId" id="ceFacSel"><option value="">General / Non-Facility</option>${facOpts(r.facId)}</select></label>
+        <label>Pool<select name="poolId" id="cePoolSel">${poolSelectHtml(r.facId, r.poolId)}</select></label>
+        ${repeatSelectHtml(r.repeat, r.customDays)}
+        <label class="full">Notes<textarea name="notes" rows="2">${esc(r.notes || '')}</textarea></label>
+      </div>
+      <div class="dlg-ft">${id ? '<button type="button" class="btn-ghost btn-danger" id="mDel">Delete</button>' : ''}<span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save</button></div></form>`;
+    $('#ceFacSel').onchange = ev => { $('#cePoolSel').innerHTML = poolSelectHtml(ev.target.value, ''); };
+    $('#repRepeatSel').onchange = ev => { $('#repCustomBox').style.display = ev.target.value === 'Custom' ? '' : 'none'; };
+    dlg.querySelector('form').onsubmit = ev => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const item = { ...r, id: r.id || uid(), title: fd.get('title').trim(), date: fd.get('date'), facId: fd.get('facId'), poolId: fd.get('poolId'), repeat: fd.get('repeat'), customDays: +fd.get('customDays') || 7, notes: fd.get('notes').trim() };
+      const idx = state.calEvents.findIndex(x => x.id === item.id);
+      if (idx < 0) state.calEvents.unshift(item); else state.calEvents[idx] = item;
+      saveState(); dlg.close(); render(); toast('Calendar item saved');
+    };
+  } else if (type === 'task') {
+    const r = state.tasks.find(x => x.id === id) || { title: '', facId: presetFac || '', poolId: '', due: presetDate || todayStr(), repeat: 'None', customDays: 7, done: false };
+    dlg.innerHTML = `<form><div class="dlg-hd"><span>${id ? 'Edit Task' : 'New Task'}</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+      <div class="dlg-body">
+        <label class="full">Task<input name="title" required value="${esc(r.title)}"></label>
+        <label>Facility<select name="facId" id="taskFacSel"><option value="">General / Non-Facility</option>${facOpts(r.facId)}</select></label>
+        <label>Pool<select name="poolId" id="taskPoolSel">${poolSelectHtml(r.facId, r.poolId)}</select></label>
+        <label>Due Date<input type="date" name="due" value="${esc(r.due || '')}"></label>
+        ${repeatSelectHtml(r.repeat, r.customDays)}
+      </div>
+      <div class="dlg-ft">${id ? '<button type="button" class="btn-ghost btn-danger" id="mDel">Delete</button>' : ''}<span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save</button></div></form>`;
+    $('#taskFacSel').onchange = ev => { $('#taskPoolSel').innerHTML = poolSelectHtml(ev.target.value, ''); };
+    $('#repRepeatSel').onchange = ev => { $('#repCustomBox').style.display = ev.target.value === 'Custom' ? '' : 'none'; };
+    dlg.querySelector('form').onsubmit = ev => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const item = { ...r, id: r.id || uid(), title: fd.get('title').trim(), facId: fd.get('facId'), poolId: fd.get('poolId'), due: fd.get('due'), repeat: fd.get('repeat'), customDays: +fd.get('customDays') || 7 };
+      const idx = state.tasks.findIndex(x => x.id === item.id);
+      if (idx < 0) state.tasks.unshift(item); else state.tasks[idx] = item;
+      saveState(); dlg.close(); render(); toast('Task saved');
+    };
+  } else if (type === 'chem') {
+    const defFac = presetFac || (state.facilities[0] && state.facilities[0].id) || '';
+    const r = state.chemLogs.find(x => x.id === id) || { facId: defFac, poolId: presetPool || '', at: todayStr() + 'T10:00', param: 'cya', value: '', by: '' };
+    if (id) {
+      dlg.innerHTML = `<form><div class="dlg-hd"><span>Edit Chemistry Reading</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+        <div class="dlg-body">
+          <label>Facility<select name="facId" id="chemFacSel">${facOpts(r.facId)}</select></label>
+          <label>Pool<select name="poolId" id="chemPoolSel">${poolSelectHtml(r.facId, r.poolId)}</select></label>
+          <label>Parameter<select name="param" id="chemParamSel">${CHEM_PARAMS.map(p => `<option value="${p.key}" ${r.param === p.key ? 'selected' : ''}>${esc(p.label)} (${p.unit})</option>`).join('')}</select></label>
+          <label>Value (<span id="chemUnitLbl">${esc(rangeFor(r.param).unit)}</span>)<input type="number" step="any" name="value" required value="${esc(r.value)}"></label>
+          <label>Tested By<input name="by" value="${esc(r.by || '')}"></label>
+          <label>Date &amp; Time<input type="datetime-local" name="at" value="${esc(r.at || '')}"></label>
+        </div>
+        <div class="dlg-ft"><button type="button" class="btn-ghost btn-danger" id="mDel">Delete</button><span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save</button></div></form>`;
+      $('#chemFacSel').onchange = ev => { $('#chemPoolSel').innerHTML = poolSelectHtml(ev.target.value, ''); };
+      $('#chemParamSel').onchange = ev => { $('#chemUnitLbl').textContent = rangeFor(ev.target.value).unit; };
+      dlg.querySelector('form').onsubmit = ev => {
+        ev.preventDefault();
+        const fd = new FormData(ev.target);
+        const item = { ...r, id: r.id, facId: fd.get('facId'), poolId: fd.get('poolId'), param: fd.get('param'), value: +fd.get('value'), by: fd.get('by').trim(), at: fd.get('at') };
+        const idx = state.chemLogs.findIndex(x => x.id === item.id);
+        if (idx < 0) state.chemLogs.unshift(item); else state.chemLogs[idx] = item;
+        saveState(); dlg.close(); render(); toast('Chemistry saved');
+      };
+    } else {
+      dlg.innerHTML = `<form><div class="dlg-hd"><span>Log Periodic Chemistry</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+        <div class="dlg-body">
+          <label>Facility<select name="facId" id="chemFacSel">${facOpts(r.facId)}</select></label>
+          <label>Pool<select name="poolId" id="chemPoolSel">${poolSelectHtml(r.facId, r.poolId)}</select></label>
+          <label>Tested By<input name="by" value="${esc(r.by || '')}" placeholder="Name or initials"></label>
+          <label>Date &amp; Time<input type="datetime-local" name="at" value="${esc(r.at || '')}"></label>
+          ${CHEM_PARAMS.map(p => {
+            const rng = rangeFor(p.key);
+            return `<label>${esc(p.label)} (${rng.unit}, target ${rng.min}–${rng.max})<input type="number" step="any" name="val_${p.key}" placeholder="Optional reading"></label>`;
+          }).join('')}
+        </div>
+        <div class="dlg-ft"><span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save Readings</button></div></form>`;
+      $('#chemFacSel').onchange = ev => { $('#chemPoolSel').innerHTML = poolSelectHtml(ev.target.value, ''); };
+      dlg.querySelector('form').onsubmit = ev => {
+        ev.preventDefault();
+        const fd = new FormData(ev.target);
+        const facId = fd.get('facId');
+        const poolId = fd.get('poolId');
+        const by = (fd.get('by') || '').trim();
+        const at = fd.get('at') || (todayStr() + 'T10:00');
+        let added = 0;
+        for (const p of CHEM_PARAMS) {
+          const raw = (fd.get('val_' + p.key) || '').trim();
+          if (raw === '') continue;
+          const num = +raw;
+          if (!isNaN(num)) {
+            state.chemLogs.unshift({ id: uid(), facId, poolId, param: p.key, value: num, by, at });
+            added++;
+          }
+        }
+        if (!added) { toast('Enter at least one chemical value'); return; }
+        saveState(); dlg.close(); render(); toast(`Logged ${added} reading${added === 1 ? '' : 's'}`);
+      };
+    }
+  } else if (type === 'bw') {
+    const defFac = presetFac || (state.facilities[0] && state.facilities[0].id) || '';
+    const r = state.bwLogs.find(x => x.id === id) || { facId: defFac, poolId: presetPool || '', at: presetDate || todayStr(), filter: 'Main Filter', by: '', notes: '' };
+    dlg.innerHTML = `<form><div class="dlg-hd"><span>${id ? 'Edit Backwash' : 'Log Backwash'}</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+      <div class="dlg-body">
+        <label>Facility<select name="facId" id="bwFacSel">${facOpts(r.facId)}</select></label>
+        <label>Pool<select name="poolId" id="bwPoolSel">${poolSelectHtml(r.facId, r.poolId)}</select></label>
+        <label>Date<input type="date" name="at" required value="${esc((r.at || '').slice(0, 10))}"></label>
+        <label>Filter / System<input name="filter" required value="${esc(r.filter)}"></label>
+        <label class="full">Notes<textarea name="notes" rows="2">${esc(r.notes || '')}</textarea></label>
+      </div>
+      <div class="dlg-ft">${id ? '<button type="button" class="btn-ghost btn-danger" id="mDel">Delete</button>' : ''}<span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save</button></div></form>`;
+    $('#bwFacSel').onchange = ev => { $('#bwPoolSel').innerHTML = poolSelectHtml(ev.target.value, ''); };
+    dlg.querySelector('form').onsubmit = ev => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const item = { ...r, id: r.id || uid(), facId: fd.get('facId'), poolId: fd.get('poolId'), at: fd.get('at'), filter: fd.get('filter').trim(), notes: fd.get('notes').trim() };
+      const idx = state.bwLogs.findIndex(x => x.id === item.id);
+      if (idx < 0) state.bwLogs.unshift(item); else state.bwLogs[idx] = item;
+      saveState(); dlg.close(); render(); toast('Backwash saved & calendar updated');
+    };
+  } else if (type === 'repair') {
+    const defFac = presetFac || (state.facilities[0] && state.facilities[0].id) || '';
+    const r = state.repairs.find(x => x.id === id) || { title: '', facId: defFac, poolId: presetPool || '', priority: 'Normal', status: 'Open', notes: '' };
+    dlg.innerHTML = `<form><div class="dlg-hd"><span>${id ? 'Edit Repair' : 'New Work Order'}</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+      <div class="dlg-body">
+        <label class="full">Issue / Repair<input name="title" required value="${esc(r.title)}"></label>
+        <label>Facility<select name="facId" id="repFacSel">${facOpts(r.facId)}</select></label>
+        <label>Pool<select name="poolId" id="repPoolSel">${poolSelectHtml(r.facId, r.poolId)}</select></label>
+        <label>Priority<select name="priority">${['Low','Normal','High'].map(o => `<option ${r.priority === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+        <label>Status<select name="status">${['Open','In Progress','Done'].map(o => `<option ${r.status === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+        <label class="full">Notes<textarea name="notes" rows="3">${esc(r.notes || '')}</textarea></label>
+      </div>
+      <div class="dlg-ft">${id ? '<button type="button" class="btn-ghost btn-danger" id="mDel">Delete</button>' : ''}<span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save</button></div></form>`;
+    $('#repFacSel').onchange = ev => { $('#repPoolSel').innerHTML = poolSelectHtml(ev.target.value, ''); };
+    dlg.querySelector('form').onsubmit = ev => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const item = { ...r, id: r.id || uid(), title: fd.get('title').trim(), facId: fd.get('facId'), poolId: fd.get('poolId'), priority: fd.get('priority'), status: fd.get('status'), notes: fd.get('notes').trim() };
+      const idx = state.repairs.findIndex(x => x.id === item.id);
+      if (idx < 0) state.repairs.unshift(item); else state.repairs[idx] = item;
+      saveState(); dlg.close(); render(); toast('Work order saved');
+    };
+  } else if (type === 'supply') {
+    const r = state.supplies.find(x => x.id === id) || { item: '', facId: '', qty: 1, unit: '', status: 'Needed' };
+    dlg.innerHTML = `<form><div class="dlg-hd"><span>${id ? 'Edit Supply' : 'New Supply Item'}</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+      <div class="dlg-body">
+        <label class="full">Item<input name="item" required value="${esc(r.item)}"></label>
+        <label>Facility<select name="facId"><option value="">General / Non-Facility</option>${facOpts(r.facId)}</select></label>
+        <label>Quantity<input type="number" min="0" step="any" name="qty" required value="${esc(r.qty)}"></label>
+        <label>Unit<input name="unit" value="${esc(r.unit || '')}" placeholder="gal, lb, box..."></label>
+        <label>Status<select name="status">${['Needed','Ordered','Received'].map(o => `<option ${r.status === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+      </div>
+      <div class="dlg-ft">${id ? '<button type="button" class="btn-ghost btn-danger" id="mDel">Delete</button>' : ''}<span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save</button></div></form>`;
+    dlg.querySelector('form').onsubmit = ev => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const item = { ...r, id: r.id || uid(), item: fd.get('item').trim(), facId: fd.get('facId'), qty: +fd.get('qty'), unit: fd.get('unit').trim(), status: fd.get('status') };
+      const idx = state.supplies.findIndex(x => x.id === item.id);
+      if (idx < 0) state.supplies.unshift(item); else state.supplies[idx] = item;
+      saveState(); dlg.close(); render(); toast('Supply saved');
+    };
+  }
+
+  const closeFn = () => dlg.close();
+  if ($('#mClose')) $('#mClose').onclick = closeFn;
+  if ($('#mCancel')) $('#mCancel').onclick = closeFn;
+  const delBtn = $('#mDel');
+  if (delBtn && id) {
+    const storeKey = type === 'task' ? 'tasks' : type === 'repair' ? 'repairs' : type === 'chem' ? 'chemLogs' : type === 'bw' ? 'bwLogs' : type === 'supply' ? 'supplies' : type === 'calevent' ? 'calEvents' : type === 'shift' ? 'shifts' : 'facilities';
+    delBtn.onclick = () => {
+      state[storeKey] = state[storeKey].filter(x => x.id !== id);
+      if (type === 'fac') purgeDeletedFacilityRelations(id);
+      saveState(); dlg.close();
+      if (type === 'fac') location.hash = 'facilities';
+      render(); toast('Deleted');
+    };
+  }
+  dlg.showModal();
+}
+
+function openAddWidgetModal() {
+  const dlg = $('#modal');
+  dlg.innerHTML = `<form><div class="dlg-hd"><span>Add Home Widget</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+    <div class="dlg-body">
+      <label class="full">Widget Type<select name="type">${Object.entries(WIDGET_CATALOG).map(([k, v]) => `<option value="${k}">${esc(v.title)}</option>`).join('')}</select></label>
+      <label>Custom Title<input name="customTitle" placeholder="Optional"></label>
+      <label>Width<select name="span"><option value="6">Half width</option><option value="12">Full width</option><option value="4">Compact third</option></select></label>
+    </div>
+    <div class="dlg-ft"><span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Add Widget</button></div></form>`;
+  $('#mClose').onclick = $('#mCancel').onclick = () => dlg.close();
+  dlg.querySelector('form').onsubmit = ev => {
+    ev.preventDefault();
+    const fd = new FormData(ev.target);
+    state.widgets.push({ id: 'w_' + uid(), type: fd.get('type'), customTitle: fd.get('customTitle').trim(), span: +fd.get('span') });
+    saveState(); dlg.close(); render(); toast('Widget added');
+  };
+  dlg.showModal();
+}
+
+function openWeatherModal() {
+  const dlg = $('#modal');
+  const w = state.weatherCfg;
+  dlg.innerHTML = `<form><div class="dlg-hd"><span>Weather Settings</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+    <div class="dlg-body">
+      <label class="full">City / Label<input name="city" required value="${esc(w.city)}"></label>
+      <label>Latitude<input type="number" step="any" name="lat" required value="${esc(w.lat)}"></label>
+      <label>Longitude<input type="number" step="any" name="lon" required value="${esc(w.lon)}"></label>
+      <label class="full">Unit<select name="unit"><option value="F" ${w.unit === 'F' ? 'selected' : ''}>Fahrenheit (°F)</option><option value="C" ${w.unit === 'C' ? 'selected' : ''}>Celsius (°C)</option></select></label>
+    </div>
+    <div class="dlg-ft"><span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save</button></div></form>`;
+  $('#mClose').onclick = $('#mCancel').onclick = () => dlg.close();
+  dlg.querySelector('form').onsubmit = ev => {
+    ev.preventDefault();
+    const fd = new FormData(ev.target);
+    state.weatherCfg = { city: fd.get('city').trim(), lat: +fd.get('lat'), lon: +fd.get('lon'), unit: fd.get('unit') };
+    weatherCache.key = '';
+    saveState(); dlg.close(); render(); toast('Weather updated');
+  };
+  dlg.showModal();
+}
+
+function openEditSopModal(facId) {
+  const f = getFac(facId);
+  if (!f) return;
+  f.sop = f.sop || {};
+  const dlg = $('#modal');
+  dlg.innerHTML = `<form><div class="dlg-hd"><span>Edit SOPs — ${esc(f.name)}</span><button type="button" class="icon-btn" id="mClose">✕</button></div>
+    <div class="dlg-body">
+      ${SOP_BLOCKS.map(([k, label, ph]) => `<label class="full">${esc(label)}<textarea name="${k}" rows="3" placeholder="${esc(ph)}">${esc(f.sop[k] || '')}</textarea></label>`).join('')}
+    </div>
+    <div class="dlg-ft"><span class="spacer"></span><button type="button" class="btn-ghost" id="mCancel">Cancel</button><button class="btn" type="submit">Save SOPs</button></div></form>`;
+  $('#mClose').onclick = $('#mCancel').onclick = () => dlg.close();
+  dlg.querySelector('form').onsubmit = ev => {
+    ev.preventDefault();
+    const fd = new FormData(ev.target);
+    SOP_BLOCKS.forEach(([k]) => { f.sop[k] = fd.get(k); });
+    saveState(); dlg.close(); render(); toast('SOPs saved');
+  };
+  dlg.showModal();
+}
+
+/* ---------------- EVENTS ---------------- */
+
+document.addEventListener('click', ev => {
+  const t = ev.target;
+  const navBtn = t.closest('[data-nav]');
+  if (navBtn) { ev.preventDefault(); location.hash = navBtn.dataset.nav; return; }
+
+  if (t.closest('[data-toggle-custom]')) { customizeHome = !customizeHome; return render(); }
+  if (t.closest('[data-add-widget]')) return openAddWidgetModal();
+  if (t.closest('[data-edit-wx]')) return openWeatherModal();
+
+  const rmW = t.closest('[data-rm-w]');
+  if (rmW) { state.widgets = state.widgets.filter(w => w.id !== rmW.dataset.rmW); saveState(); return render(); }
+
+  const spanW = t.closest('[data-cycle-span]');
+  if (spanW) {
+    const w = state.widgets.find(x => x.id === spanW.dataset.cycleSpan);
+    if (w) { const seq = [6, 12, 4]; w.span = seq[(seq.indexOf(w.span || 6) + 1) % seq.length]; saveState(); render(); }
+    return;
+  }
+
+  const renameW = t.closest('[data-rename-w]');
+  if (renameW) {
+    const w = state.widgets.find(x => x.id === renameW.dataset.renameW);
+    if (w) {
+      const next = prompt('Widget title:', w.customTitle || (WIDGET_CATALOG[w.type] && WIDGET_CATALOG[w.type].title) || '');
+      if (next !== null) { w.customTitle = next.trim(); saveState(); render(); }
+    }
+    return;
+  }
+
+  const moveW = t.closest('[data-move-w]');
+  if (moveW) {
+    const i = +moveW.dataset.moveW, j = i + (+moveW.dataset.dir);
+    if (j >= 0 && j < state.widgets.length) {
+      [state.widgets[i], state.widgets[j]] = [state.widgets[j], state.widgets[i]];
+      saveState(); render();
+    }
+    return;
+  }
+
+  const taskChk = t.closest('[data-toggle-task]');
+  if (taskChk) {
+    const task = state.tasks.find(x => x.id === taskChk.dataset.toggleTask);
+    if (task) {
+      if (!task.done && task.repeat && task.repeat !== 'None' && task.due) {
+        state.tasks.unshift({ ...task, id: uid(), due: nextDate(task.due, task.repeat, task.customDays), done: false });
+      }
+      task.done = !task.done;
+      saveState(); render();
+    }
+    return;
+  }
+
+  const calShift = t.closest('[data-cal-shift]');
+  if (calShift) { calMonthOffset += +calShift.dataset.calShift; return render(); }
+  if (t.closest('[data-cal-today]')) { calMonthOffset = 0; return render(); }
+
+  const calClick = t.closest('[data-cal-click]');
+  if (calClick) {
+    const kind = calClick.dataset.calClick;
+    const cid = calClick.dataset.calId;
+    if (kind === 'task') return openModal('task', cid);
+    if (kind === 'custom') return openModal('calevent', cid);
+    if (kind === 'shift') return openModal('shift', cid);
+    if (kind === 'bw') {
+      const existingBw = state.bwLogs.find(b => b.id === cid);
+      return existingBw ? openModal('bw', existingBw.id) : openModal('bw', null, cid);
+    }
+  }
+
+  const ftabBtn = t.closest('[data-ftab]');
+  if (ftabBtn) { activeFacTab = ftabBtn.dataset.ftab; return render(); }
+  const editSopBtn = t.closest('[data-edit-sop]');
+  if (editSopBtn) return openEditSopModal(editSopBtn.dataset.editSop);
+
+  const openFac = t.closest('[data-open-fac]');
+  if (openFac && !t.closest('a')) { activeFacTab = 'ops'; location.hash = 'fac-' + openFac.dataset.openFac; return; }
+
+  const modBtn = t.closest('[data-modal]');
+  if (modBtn) {
+    ev.stopPropagation();
+    return openModal(
+      modBtn.dataset.modal,
+      modBtn.dataset.id || null,
+      modBtn.dataset.fac || null,
+      modBtn.dataset.date || null,
+      modBtn.dataset.pool || null
+    );
+  }
+
+  if (t.id === 'saveBrandBtn') {
+    state.companyName = ($('#setCompanyName').value || '').trim() || 'Wade';
+    const urlInput = ($('#setLogoUrl').value || '').trim();
+    if (urlInput) state.companyLogo = urlInput;
+    applyBranding(); saveState(); render(); toast('Branding saved');
+  }
+  if (t.id === 'clearLogoBtn') {
+    state.companyLogo = ''; applyBranding(); saveState(); render(); toast('Logo removed');
+  }
+  if (t.id === 'saveRangesBtn') {
+    CHEM_PARAMS.forEach(p => {
+      const minEl = document.querySelector(`[data-rng-min="${p.key}"]`);
+      const maxEl = document.querySelector(`[data-rng-max="${p.key}"]`);
+      state.desiredRanges[p.key] = {
+        min: minEl ? +minEl.value : p.min,
+        max: maxEl ? +maxEl.value : p.max
+      };
+    });
+    saveState(); render(); toast('Desired chemical ranges & alerts updated');
+  }
+  if (t.id === 'exportJson') {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'wade-backup-' + todayStr() + '.json';
+    a.click(); setTimeout(() => URL.revokeObjectURL(url), 100);
+  }
+  if (t.id === 'resetDemo') {
+    if (confirm('Reset all data back to starter sample data?')) {
+      state = seedData(); weatherCache.key = ''; saveState(); applyTheme(); applyBranding(); render(); toast('Reset complete');
+    }
+  }
+});
+
+document.addEventListener('change', async ev => {
+  if (ev.target.id === 'setTheme') {
+    state.theme = ev.target.value; applyTheme(); saveState();
+  } else if (ev.target.id === 'calFacFilter') {
+    calFilterFac = ev.target.value; render();
+  } else if (ev.target.id === 'calTypeFilter') {
+    calFilterType = ev.target.value; render();
+  } else if (ev.target.id === 'calGroupSelect') {
+    calGroupMode = ev.target.value; render();
+  } else if (ev.target.id === 'setLogoFile') {
+    const f = ev.target.files[0];
+    if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => { state.companyLogo = fr.result; applyBranding(); saveState(); render(); toast('Logo uploaded'); };
+    fr.readAsDataURL(f);
+  } else if (ev.target.id === 'importJson') {
+    const f = ev.target.files[0];
+    if (!f) return;
+    try {
+      const parsed = JSON.parse(await f.text());
+      state = normalizeLoaded(parsed);
+      weatherCache.key = '';
+      saveState(); applyTheme(); applyBranding(); render(); toast('Backup restored');
+    } catch (_) { toast('Invalid JSON file'); }
+  }
+});
+
+addEventListener('hashchange', render);
+applyTheme();
+applyBranding();
+render();
+
+/* Perpetual auto-refresh & live sync */
+setInterval(() => {
+  hydrateFromIdb();
+  const activeHash = location.hash.slice(1) || 'home';
+  if (activeHash === 'home') {
+    weatherCache.key = '';
+    fetchWeather().then(() => {
+      if ((location.hash.slice(1) || 'home') === 'home') render();
+    });
+  }
+  render();
+}, 30000);
+
+/* ---------------- MULTI-USER ACCOUNTS & CROSS-DEVICE CLOUD SYNC ---------------- */
+const AUTH_USERS_KEY = 'Wade_Ops_Users_v1';
+const AUTH_SESSION_KEY = 'Wade_Ops_Session_v1';
+const CLOUD_CFG_KEY = 'Wade_Ops_CloudCfg_v1';
+const OWNER_PROFILE_KEY = 'Wade_Ops_OwnerTemplate_v1';
+const OWNER_ACCOUNTS = new Set(['aiden', 'aiden everhart', 'aiden scott everhart']);
+
+let authMode = 'login';
+let authErrorMsg = '';
+let currentUser = null; // { username, displayName, role }
+let cloudCfg = loadCloudCfg();
+
+function isOwnerAccount(username, displayName) {
+  const u = (username || '').trim().toLowerCase();
+  const d = (displayName || '').trim().toLowerCase();
+  return OWNER_ACCOUNTS.has(u) || OWNER_ACCOUNTS.has(d) || u.startsWith('aiden');
+}
+
+function captureOwnerTemplate(stateObj) {
+  const copy = normalizeLoaded(JSON.parse(JSON.stringify(stateObj)));
+  try { localStorage.setItem(OWNER_PROFILE_KEY, JSON.stringify(copy)); } catch (_) {}
+  return copy;
+}
+
+function loadOwnerTemplate() {
+  try {
+    const raw = localStorage.getItem(OWNER_PROFILE_KEY);
+    if (raw) return normalizeLoaded(JSON.parse(raw));
+  } catch (_) {}
+  try {
+    const rawAiden = localStorage.getItem(userStorageKey('aiden'));
+    if (rawAiden) return normalizeLoaded(JSON.parse(rawAiden));
+  } catch (_) {}
+  try {
+    const legacy = localStorage.getItem(STORAGE_KEY);
+    if (legacy) return normalizeLoaded(JSON.parse(legacy));
+  } catch (_) {}
+  return seedData();
+}
+
+function createClearedDashboardState() {
+  const base = normalizeLoaded(JSON.parse(JSON.stringify(seedData())));
+  return {
+    ...base,
+    companyName: 'Wade',
+    companyLogo: '',
+    facilities: [],
+    tasks: [],
+    repairs: [],
+    chemLogs: [],
+    bwLogs: [],
+    supplies: [],
+    shifts: [],
+    calEvents: []
+  };
+}
+
+function loadCloudCfg() {
+  try {
+    const raw = localStorage.getItem(CLOUD_CFG_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return { url: (p.url || '').trim(), anonKey: (p.anonKey || '').trim(), enabled: !!p.enabled };
+    }
+  } catch (_) {}
+  return { url: '', anonKey: '', enabled: false };
+}
+
+function saveCloudCfg(cfg) {
+  cloudCfg = { url: (cfg.url || '').trim(), anonKey: (cfg.anonKey || '').trim(), enabled: !!(cfg.enabled && cfg.url && cfg.anonKey) };
+  try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg)); } catch (_) {}
+}
+
+function loadUsersMap() {
+  try {
+    const raw = localStorage.getItem(AUTH_USERS_KEY);
+    if (raw) return JSON.parse(raw) || {};
+  } catch (_) {}
+  return {};
+}
+
+function saveUsersMap(map) {
+  try { localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(map)); } catch (_) {}
+}
+
+async function hashPassword(username, password) {
+  const normUser = (username || '').trim().toLowerCase();
+  const data = new TextEncoder().encode(normUser + ':' + password);
+  if (window.crypto && window.crypto.subtle) {
+    const buf = await window.crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 2166136261;
+  for (let i = 0; i < data.length; i++) {
+    h ^= data[i];
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function userStorageKey(username) {
+  return 'Wade_Ops_UserData_' + encodeURIComponent((username || '').trim().toLowerCase());
+}
+
+async function cloudPullUserState(username) {
+  if (!cloudCfg.enabled || !cloudCfg.url || !cloudCfg.anonKey) return null;
+  const endpoint = cloudCfg.url.replace(/\/+$/, '') + '/rest/v1/user_dashboards?username=eq.' + encodeURIComponent(username.toLowerCase()) + '&select=payload,updated_at';
+  const res = await fetch(endpoint, {
+    headers: {
+      'apikey': cloudCfg.anonKey,
+      'Authorization': 'Bearer ' + cloudCfg.anonKey
+    }
+  });
+  if (!res.ok) return null;
+  const rows = await res.json();
+  if (Array.isArray(rows) && rows.length && rows[0].payload) {
+    return typeof rows[0].payload === 'string' ? JSON.parse(rows[0].payload) : rows[0].payload;
+  }
+  return null;
+}
+
+async function cloudPushUserState(username, payloadObj) {
+  if (!cloudCfg.enabled || !cloudCfg.url || !cloudCfg.anonKey) return;
+  const endpoint = cloudCfg.url.replace(/\/+$/, '') + '/rest/v1/user_dashboards?on_conflict=username';
+  try {
+    await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'apikey': cloudCfg.anonKey,
+        'Authorization': 'Bearer ' + cloudCfg.anonKey,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify({
+        username: username.toLowerCase(),
+        payload: payloadObj,
+        updated_at: new Date().toISOString()
+      })
+    });
+  } catch (_) {}
+}
+
+async function cloudRegisterOrFetchUser(username, passwordHash, displayName, isRegister) {
+  if (!cloudCfg.enabled || !cloudCfg.url || !cloudCfg.anonKey) return { ok: true };
+  const base = cloudCfg.url.replace(/\/+$/, '') + '/rest/v1/dashboard_users';
+  const norm = username.trim().toLowerCase();
+  try {
+    const res = await fetch(base + '?username=eq.' + encodeURIComponent(norm) + '&select=username,password_hash,display_name', {
+      headers: { 'apikey': cloudCfg.anonKey, 'Authorization': 'Bearer ' + cloudCfg.anonKey }
+    });
+    if (!res.ok) return { ok: false, error: 'Could not reach cloud account table.' };
+    const rows = await res.json();
+    if (isRegister) {
+      if (Array.isArray(rows) && rows.length) {
+        return { ok: false, error: 'That username already exists on the shared workspace.' };
+      }
+      const ins = await fetch(base, {
+        method: 'POST',
+        headers: {
+          'apikey': cloudCfg.anonKey,
+          'Authorization': 'Bearer ' + cloudCfg.anonKey,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ username: norm, password_hash: passwordHash, display_name: displayName || username.trim() })
+      });
+      if (!ins.ok) return { ok: false, error: 'Failed to create cloud account.' };
+      return { ok: true, displayName: displayName || username.trim() };
+    } else {
+      if (!Array.isArray(rows) || !rows.length) {
+        return { ok: false, error: 'Account not found. Check your username or create an account.' };
+      }
+      if (rows[0].password_hash !== passwordHash) {
+        return { ok: false, error: 'Incorrect password.' };
+      }
+      return { ok: true, displayName: rows[0].display_name || username.trim() };
+    }
+  } catch (_) {
+    return { ok: false, error: 'Network error connecting to cloud sync.' };
+  }
+}
+
+function loadUserDashboard(username, displayName = '', isNewAccount = false) {
+  if (isOwnerAccount(username, displayName)) {
+    return loadOwnerTemplate();
+  }
+  if (isNewAccount) {
+    return createClearedDashboardState();
+  }
+  const key = userStorageKey(username);
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) return normalizeLoaded(JSON.parse(raw));
+  } catch (_) {}
+  return createClearedDashboardState();
+}
+
+const origSaveState = saveState;
+saveState = function() {
+  if (!currentUser) return origSaveState();
+  try {
+    const serialized = JSON.stringify(state);
+    memoryFallback = serialized;
+    if (isOwnerAccount(currentUser.username, currentUser.displayName)) {
+      captureOwnerTemplate(state);
+      try { localStorage.setItem(userStorageKey('aiden'), serialized); } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, serialized); } catch (_) {}
+    } else {
+      try { localStorage.setItem(userStorageKey(currentUser.username), serialized); } catch (_) {}
+    }
+    writeIdbState(serialized);
+    if (cloudCfg.enabled) {
+      cloudPushUserState(currentUser.username, state);
+    }
+  } catch (_) {
+    toast('Unable to save dashboard state.');
+  }
+};
+
+function renderSessionBar() {
+  const bar = $('#userSessionBar');
+  if (!bar) return;
+  if (!currentUser) {
+    bar.innerHTML = '';
+    return;
+  }
+  const syncBadge = cloudCfg.enabled
+    ? '<span class="pill ok" title="Connected to cloud sync">Cloud Sync On</span>'
+    : '<span class="pill" title="Saved in this browser; configure cloud sync in Settings for multi-device sync">Local Browser</span>';
+  bar.innerHTML = `
+    <span class="auth-bar-user">👤 ${esc(currentUser.displayName || currentUser.username)}</span>
+    ${syncBadge}
+    <button type="button" class="btn-ghost btn-sm" id="logoutBtn">Switch Account</button>
+  `;
+}
+
+function renderAuthGate() {
+  const gate = $('#authGate');
+  if (!gate) return;
+  if (currentUser) {
+    gate.hidden = true;
+    renderSessionBar();
+    return;
+  }
+  gate.hidden = false;
+  renderSessionBar();
+  const isReg = authMode === 'register';
+  gate.innerHTML = `
+    <div class="card auth-card">
+      <div>
+        <h2 style="margin:0;font-size:20px">Login</h2>
+        <p style="margin:4px 0 0;color:var(--mu);font-size:13px">Sign in or create an account so each coworker gets their own customizable dashboard.</p>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="${!isReg ? 'on' : ''}" id="tabLogin">Sign In</button>
+        <button type="button" class="${isReg ? 'on' : ''}" id="tabRegister">Create Account</button>
+      </div>
+      ${authErrorMsg ? `<div class="auth-err">${esc(authErrorMsg)}</div>` : ''}
+      <form id="authForm" style="display:flex;flex-direction:column;gap:12px">
+        <label class="auth-field">Username
+          <input name="username" required autocomplete="username" placeholder="e.g. jsmith or wade_east">
+        </label>
+        ${isReg ? `
+          <label class="auth-field">Display Name
+            <input name="displayName" required autocomplete="name" placeholder="e.g. Jordan Smith">
+          </label>
+        ` : ''}
+        <label class="auth-field">Password
+          <input type="password" name="password" required autocomplete="${isReg ? 'new-password' : 'current-password'}" placeholder="Enter password">
+        </label>
+        <button class="btn" type="submit" style="justify-content:center;padding:10px 14px">${isReg ? 'Create My Dashboard Account' : 'Sign In to Dashboard'}</button>
+      </form>
+      <div class="auth-note">
+        <b>Using GitHub Pages across devices?</b> Accounts and dashboards save in your browser immediately, and you can connect a free <b>Supabase</b> project in <b>Settings</b> so coworkers can sign in and stay synced across any phone, tablet, or computer.
+      </div>
+    </div>
+  `;
+
+  $('#tabLogin').onclick = () => { authMode = 'login'; authErrorMsg = ''; renderAuthGate(); };
+  $('#tabRegister').onclick = () => { authMode = 'register'; authErrorMsg = ''; renderAuthGate(); };
+
+  $('#authForm').onsubmit = async ev => {
+    ev.preventDefault();
+    authErrorMsg = '';
+    const fd = new FormData(ev.target);
+    const username = (fd.get('username') || '').trim().toLowerCase();
+    const displayName = (fd.get('displayName') || '').trim();
+    const password = fd.get('password') || '';
+    if (!username || !password) {
+      authErrorMsg = 'Please enter both a username and password.';
+      return renderAuthGate();
+    }
+    const pwHash = await hashPassword(username, password);
+    const users = loadUsersMap();
+
+    if (isReg) {
+      if (users[username] && !cloudCfg.enabled) {
+        authErrorMsg = 'An account with that username already exists on this browser.';
+        return renderAuthGate();
+      }
+      const cloudRes = await cloudRegisterOrFetchUser(username, pwHash, displayName || username, true);
+      if (!cloudRes.ok) {
+        authErrorMsg = cloudRes.error;
+        return renderAuthGate();
+      }
+      const finalDisplay = displayName || username;
+      users[username] = { passwordHash: pwHash, displayName: finalDisplay };
+      saveUsersMap(users);
+      currentUser = { username, displayName: finalDisplay };
+      try { sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(currentUser)); } catch (_) {}
+      state = loadUserDashboard(username, finalDisplay, true);
+      saveState();
+      applyTheme();
+      applyBranding();
+      renderAuthGate();
+      render();
+      toast('Account created for ' + currentUser.displayName);
+    } else {
+      const localUser = users[username];
+      if (localUser) {
+        if (localUser.passwordHash !== pwHash) {
+          authErrorMsg = 'Incorrect password for ' + username + '.';
+          return renderAuthGate();
+        }
+        currentUser = { username, displayName: localUser.displayName || username };
+      } else if (cloudCfg.enabled) {
+        const cloudRes = await cloudRegisterOrFetchUser(username, pwHash, '', false);
+        if (!cloudRes.ok) {
+          authErrorMsg = cloudRes.error;
+          return renderAuthGate();
+        }
+        users[username] = { passwordHash: pwHash, displayName: cloudRes.displayName || username };
+        saveUsersMap(users);
+        currentUser = { username, displayName: cloudRes.displayName || username };
+      } else {
+        authErrorMsg = 'No account found on this device. Switch to "Create Account" first.';
+        return renderAuthGate();
+      }
+
+      try { sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(currentUser)); } catch (_) {}
+      state = loadUserDashboard(username, currentUser.displayName, false);
+      if (cloudCfg.enabled && !isOwnerAccount(username, currentUser.displayName)) {
+        const remote = await cloudPullUserState(username);
+        if (remote) {
+          state = normalizeLoaded(remote);
+          try { localStorage.setItem(userStorageKey(username), JSON.stringify(state)); } catch (_) {}
+        } else {
+          cloudPushUserState(username, state);
+        }
+      }
+      applyTheme();
+      applyBranding();
+      renderAuthGate();
+      render();
+      toast('Signed in as ' + currentUser.displayName);
+    }
+  };
+}
+
+document.addEventListener('click', ev => {
+  if (ev.target && ev.target.id === 'logoutBtn') {
+    currentUser = null;
+    try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (_) {}
+    authMode = 'login';
+    authErrorMsg = '';
+    renderAuthGate();
+  }
+  if (ev.target && ev.target.id === 'saveCloudBtn') {
+    const enabled = !!$('#cloudEnabled').checked;
+    const url = ($('#cloudUrl').value || '').trim();
+    const anonKey = ($('#cloudAnonKey').value || '').trim();
+    saveCloudCfg({ enabled, url, anonKey });
+    if (cloudCfg.enabled && currentUser) {
+      cloudPushUserState(currentUser.username, state);
+    }
+    renderSessionBar();
+    toast(cloudCfg.enabled ? 'Cloud sync settings saved' : 'Cloud sync disabled (using local browser storage)');
+  }
+});
+
+// Inject Cross-Device Cloud Sync card into Settings view
+const origViewSettings = viewSettings;
+viewSettings = function() {
+  const base = origViewSettings();
+  const cloudCard = `
+    <div class="card widget w-span-12">
+      <div class="w-head">
+        <div>
+          <div class="w-title">Cross-Device &amp; Coworker Cloud Sync (Optional Supabase)</div>
+          <small style="color:var(--mu)">Connect a Supabase project URL &amp; anon key so accounts and dashboard edits sync across all devices and coworkers on GitHub Pages.</small>
+        </div>
+        <button type="button" class="btn" id="saveCloudBtn">Save Cloud Sync</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+        <label class="auth-field">Supabase Project URL
+          <input id="cloudUrl" value="${esc(cloudCfg.url)}" placeholder="https://xxxx.supabase.co">
+        </label>
+        <label class="auth-field">Supabase Anon Key
+          <input id="cloudAnonKey" value="${esc(cloudCfg.anonKey)}" placeholder="eyJ...">
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;padding-top:18px;font-weight:600;cursor:pointer">
+          <input type="checkbox" id="cloudEnabled" ${cloudCfg.enabled ? 'checked' : ''} style="width:16px;height:16px">
+          Enable Cross-Device Cloud Sync
+        </label>
+      </div>
+      <div class="auth-note">
+        <b>SQL Table Setup (run once in Supabase SQL Editor):</b><br>
+        <code>create table if not exists dashboard_users (username text primary key, password_hash text not null, display_name text);</code><br>
+        <code>create table if not exists user_dashboards (username text primary key, payload jsonb not null, updated_at timestamptz default now());</code>
+      </div>
+    </div>
+  `;
+  return base.replace(/<\/div>\s*$/, cloudCard + '</div>');
+};
+
+// Restore session on startup if already signed in during this browser session
+(function initAuth() {
+  try {
+    const rawSess = sessionStorage.getItem(AUTH_SESSION_KEY);
+    if (rawSess) {
+      const parsed = JSON.parse(rawSess);
+      if (parsed && parsed.username) {
+        currentUser = parsed;
+        state = loadUserDashboard(parsed.username, parsed.displayName, false);
+        applyTheme();
+        applyBranding();
+        render();
+        if (cloudCfg.enabled && !isOwnerAccount(parsed.username, parsed.displayName)) {
+          cloudPullUserState(parsed.username).then(remote => {
+            if (remote && currentUser && currentUser.username === parsed.username) {
+              state = normalizeLoaded(remote);
+              try { localStorage.setItem(userStorageKey(parsed.username), JSON.stringify(state)); } catch (_) {}
+              applyTheme();
+              applyBranding();
+              render();
+            }
+          });
+        }
+      }
+    }
+  } catch (_) {}
+  renderAuthGate();
+})();
+
+</script>
+</body>
+</html>
